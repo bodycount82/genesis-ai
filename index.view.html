@@ -42,6 +42,8 @@
   .follow-pill svg { width:15px; height:15px; fill:currentColor; flex:none; }
   .follow-pill svg.yt rect { fill:#e0705f; }
   .follow-pill span { color:var(--gold); }
+  .download-next { max-width:60ch; margin:20px auto 0; padding:14px 18px; border:1px solid rgba(216,169,78,.3); border-radius:14px; font-size:14px; line-height:1.6; text-align:left; }
+  .download-next[hidden] { display:none; }
   .download-meta { margin-top:16px; color:var(--ink-faint); font:9px/1.6 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
   .download-gate { position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:28px; opacity:0; visibility:hidden; transition:opacity .28s ease,visibility .28s; }
   .download-gate.open { opacity:1; visibility:visible; }
@@ -242,6 +244,7 @@
         <button class="dl-card download-trigger" type="button" data-download="android"><span class="k">Android</span><b>Companion app</b><span class="v" data-release="android"></span><span class="p">Your Genesis in your pocket. Pairs by QR.</span><span class="arrow" aria-hidden="true">↓</span></button>
         <button class="dl-card download-trigger" type="button" data-download="extension"><span class="k">Browser</span><b>Browser Bridge</b><span class="v" data-release="extension"></span><span class="p">Lets Genesis work in your own browser, with your sign-ins.</span><span class="arrow" aria-hidden="true">↓</span></button>
       </div>
+      <p class="download-next" id="downloadNext" role="status" hidden></p>
       <p class="download-meta" id="downloadMeta">No account required · <a href="genesis.html">meet it first</a></p>
       <div class="follow-row" aria-label="Genesis AI elsewhere">
         <a class="follow-pill" href="https://www.youtube.com/@genesis_ai_agent" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>YouTube tutorials<span aria-hidden="true">↗</span></a>
@@ -305,6 +308,12 @@
     android:{url:R.android&&R.android.url,title:"Before downloading the companion",button:"Download Android APK · v"+(R.android&&R.android.version),intro:"The Android companion connects to a Genesis AI instance. Please read the terms before continuing."},
     extension:{url:R.extension&&R.extension.url,title:"Before downloading the Browser Bridge",button:"Download Browser Bridge · v"+(R.extension&&R.extension.version),intro:"The Browser Bridge lets Genesis act inside your own browser, with your sign-ins. Run the small setup: it opens your browser\u2019s extensions page and a short guide, and you add the Bridge with Load unpacked. Please read the terms before continuing."}
   };
+  // What the person meets next: none of the downloads is signed by a company yet, so Windows and Android ask.
+  var windowsNext="Your download has started. If your browser says the file is not commonly downloaded, choose Keep. If Windows shows \u201cWindows protected your PC\u201d, that is because Genesis is new and not signed by a company yet: click More info, then Run anyway. ";
+  releaseFiles.windows.next=windowsNext+"Setup explains every step, and you can change your choices later.";
+  releaseFiles.android.next="Your download has started. Open the file on your phone. Genesis is not in the Play Store yet, so Android asks once: tap Settings, turn on \u201cAllow from this source\u201d, go back and tap Install. Genesis must also be installed on your Windows computer; pair them there with Pair Mobile Device in the sidebar.";
+  releaseFiles.extension.next=windowsNext+"Genesis itself must be installed too; its own first start can also set up your browsers without this download.";
+  var downloadNext=document.getElementById("downloadNext");
   Object.keys(releaseFiles).forEach(function(kind){releaseFiles[kind].filename=fileName(releaseFiles[kind].url);});
   document.querySelectorAll("[data-release]").forEach(function(el){var r=R[el.getAttribute("data-release")];if(r)el.textContent="v"+r.version+" · "+r.platform;});
   var footerRelease=document.getElementById("footerRelease");
@@ -316,7 +325,7 @@
   document.querySelectorAll("[data-download]").forEach(function(trigger){trigger.addEventListener("click",function(event){event.preventDefault();openGate(trigger.dataset.download,trigger);});});
   document.querySelectorAll("[data-gate-close]").forEach(function(control){control.addEventListener("click",closeGate);});
   consent.addEventListener("change",setConsentState);
-  confirmButton.addEventListener("click",function(){if(!consent.checked)return;var release=releaseFiles[activeRelease],anchor=document.createElement("a");anchor.href=release.url;anchor.download=release.filename;anchor.rel="noopener";document.body.appendChild(anchor);anchor.click();anchor.remove();closeGate();});
+  confirmButton.addEventListener("click",function(){if(!consent.checked)return;var release=releaseFiles[activeRelease],anchor=document.createElement("a");anchor.href=release.url;anchor.download=release.filename;anchor.rel="noopener";document.body.appendChild(anchor);anchor.click();anchor.remove();downloadNext.textContent=release.next;downloadNext.hidden=false;closeGate();});
   document.addEventListener("keydown",function(event){if(!gate.classList.contains("open"))return;if(event.key==="Escape"){closeGate();return;}if(event.key!=="Tab")return;var focusable=Array.prototype.slice.call(dialog.querySelectorAll("button:not([disabled]),input:not([disabled]),[tabindex='0']"));if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}});
 })();
 </script>
