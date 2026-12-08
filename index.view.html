@@ -44,6 +44,9 @@
   .follow-pill span { color:var(--gold); }
   .download-next { max-width:60ch; margin:20px auto 0; padding:14px 18px; border:1px solid rgba(216,169,78,.3); border-radius:14px; font-size:14px; line-height:1.6; text-align:left; }
   .download-next[hidden] { display:none; }
+  .download-notes { max-width:60ch; margin:20px auto 0; padding:14px 18px; border:1px solid rgba(216,169,78,.18); border-radius:14px; font-size:14px; line-height:1.6; text-align:left; color:var(--ink-dim, inherit); }
+  .download-notes[hidden] { display:none; }
+  .download-notes b { display:block; margin-bottom:4px; font:10px/1.6 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
   .download-meta { margin-top:16px; color:var(--ink-faint); font:9px/1.6 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
   .download-gate { position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:28px; opacity:0; visibility:hidden; transition:opacity .28s ease,visibility .28s; }
   .download-gate.open { opacity:1; visibility:visible; }
@@ -245,6 +248,7 @@
         <button class="dl-card download-trigger" type="button" data-download="extension"><span class="k">Browser</span><b>Browser Bridge</b><span class="v" data-release="extension"></span><span class="p">Lets Genesis work in your own browser, with your sign-ins.</span><span class="arrow" aria-hidden="true">↓</span></button>
       </div>
       <p class="download-next" id="downloadNext" role="status" hidden></p>
+      <p class="download-notes" id="releaseNotes" hidden></p>
       <p class="download-meta" id="downloadMeta">No account required · <a href="genesis.html">meet it first</a></p>
       <div class="follow-row" aria-label="Genesis AI elsewhere">
         <a class="follow-pill" href="https://www.youtube.com/@genesis_ai_agent" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>YouTube tutorials<span aria-hidden="true">↗</span></a>
@@ -318,6 +322,8 @@
   document.querySelectorAll("[data-release]").forEach(function(el){var r=R[el.getAttribute("data-release")];if(r)el.textContent="v"+r.version+" · "+r.platform;});
   var footerRelease=document.getElementById("footerRelease");
   if(footerRelease&&R.train)footerRelease.textContent="Windows · Android · Browser Bridge · release "+R.train;
+  var releaseNotes=document.getElementById("releaseNotes");
+  if(releaseNotes&&R.notes&&R.notes.text){var head=document.createElement("b");head.textContent="New in "+R.notes.version;releaseNotes.appendChild(head);releaseNotes.appendChild(document.createTextNode(R.notes.text));releaseNotes.hidden=false;}
   var gate=document.getElementById("downloadGate"),dialog=document.getElementById("downloadDialog"),consent=document.getElementById("downloadConsent"),confirmButton=document.getElementById("confirmDownload"),gateTitle=document.getElementById("gateTitle"),gateIntro=document.getElementById("gateIntro"),activeRelease="windows",gateOpener=null;
   function setConsentState(){confirmButton.disabled=!consent.checked;confirmButton.setAttribute("aria-disabled",String(!consent.checked));}
   function openGate(kind,opener){activeRelease=releaseFiles[kind]?kind:"windows";gateOpener=opener;var release=releaseFiles[activeRelease];gateTitle.textContent=release.title;gateIntro.textContent=release.intro;confirmButton.textContent=release.button;consent.checked=false;setConsentState();gate.classList.add("open");gate.setAttribute("aria-hidden","false");document.body.classList.add("download-open");window.setTimeout(function(){dialog.focus();},20);}
