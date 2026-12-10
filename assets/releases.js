@@ -9,20 +9,18 @@
 (function () {
   "use strict";
   var bucket = "https://pub-d9b3fb0b9c9f4e1a9eb645d1b333650a.r2.dev";
-  var train = "2.5.7";
-  var android = "2.5.6";   /* the phone app did not change in 2.5.7 */
+  var train = "2.5.8";
+  var android = "2.5.6";   /* the phone app did not change in 2.5.7 or 2.5.8 */
   var bridge = "2.5.6";
 
   window.GENESIS_RELEASES = {
     train: train,
     notes: {
       version: train,
-      text: "Genesis can now watch videos. It sees a video’s pictures over time and hears its speech; " +
-        "Qwen 4 on Genesis’s own engine takes clips of up to a minute as real video. Long videos are " +
-        "watched once in the background (with progress and a Stop button under Background tasks), so Genesis " +
-        "can give an overview or find a moment, and that watching gives way to your conversation. Simple " +
-        "cutting makes a new file. A model keeps its own settings when you switch its engine, and new Qwen 4 " +
-        "downloads draft about 30% faster."
+      text: "Setting up Qwen 4 on PolyStrata works again: Genesis gets the PolyStrata version whose model files are " +
+        "still on Hugging Face, with its ready-made engine (nothing is compiled), and a failed setup now says what went " +
+        "wrong instead of reporting success. App updates no longer download by themselves: a new version is announced " +
+        "with Update and ×, and Help → Check for updates offers it too."
     },
     windows: {
       label: "Genesis AI for Windows",
