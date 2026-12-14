@@ -9,18 +9,15 @@
 (function () {
   "use strict";
   var bucket = "https://pub-d9b3fb0b9c9f4e1a9eb645d1b333650a.r2.dev";
-  var train = "2.5.8";
-  var android = "2.5.6";   /* the phone app did not change in 2.5.7 or 2.5.8 */
-  var bridge = "2.5.6";
+  var train = "2.5.9";
+  var android = "2.5.9";
+  var bridge = "2.5.9";
 
   window.GENESIS_RELEASES = {
     train: train,
     notes: {
       version: train,
-      text: "Setting up Qwen 4 on PolyStrata works again: Genesis gets the PolyStrata version whose model files are " +
-        "still on Hugging Face, with its ready-made engine (nothing is compiled), and a failed setup now says what went " +
-        "wrong instead of reporting success. App updates no longer download by themselves: a new version is announced " +
-        "with Update and ×, and Help → Check for updates offers it too."
+      text: "Autonomy is steadier and more honest about itself: Genesis forecasts and scores his own predictions, reflects once per active day, keeps expectations of the world with a reminder, and no longer treats \"nothing is open\" as a loose end. A silent copy is now kept before a shell command overwrites a file, and it can be restored. The phone app and Browser Bridge move to 2.5.9 with it."
     },
     windows: {
       label: "Genesis AI for Windows",
