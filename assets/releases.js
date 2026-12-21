@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   var bucket = "https://pub-d9b3fb0b9c9f4e1a9eb645d1b333650a.r2.dev";
-  var train = "2.5.9";
+  var train = "2.5.10";
   var android = "2.5.9";
   var bridge = "2.5.9";
 
@@ -17,7 +17,7 @@
     train: train,
     notes: {
       version: train,
-      text: "Autonomy is steadier and more honest about itself: Genesis forecasts and scores his own predictions, reflects once per active day, keeps expectations of the world with a reminder, and no longer treats \"nothing is open\" as a loose end. A silent copy is now kept before a shell command overwrites a file, and it can be restored. The phone app and Browser Bridge move to 2.5.9 with it."
+      text: "Backups are steadier: no second archive within minutes of the last one, and a second copy of Genesis on the same data folder is refused. You can remove a downloaded model from the computer, the local engines page has three tabs, and engines you run yourself (LM Studio, vLLM, NIM and others) are found and added as models. Google sign-in now goes to your own browser through the Browser Bridge. ArtCraft updates are found again. The phone app and Browser Bridge stay at 2.5.9."
     },
     windows: {
       label: "Genesis AI for Windows",
