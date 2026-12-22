@@ -169,6 +169,8 @@
   .decay-control { display:grid; grid-template-columns:112px 1fr 44px; gap:12px; align-items:center; padding:10px 0; }
   .decay-control label { color:var(--ink-dim); font-size:11.5px; }
   .decay-control input { width:100%; accent-color:var(--gold); }
+  .decay-kind { grid-column:2/-1; width:100%; background:#08090a; color:var(--ink); border:1px solid rgba(216,169,78,.18); border-radius:9px; padding:8px 10px; font:12px var(--sans); }
+  .signal-list input[type=range] { flex:1; min-width:60px; margin-left:10px; }
   .decay-control output { color:var(--mem-cyan); text-align:right; font:10px var(--mono); }
   .survival-line { height:1px; background:rgba(255,255,255,.08); margin:14px 0 16px; position:relative; }
   .survival-line span { display:block; height:100%; width:46%; background:linear-gradient(90deg,var(--gold),var(--mem-cyan)); box-shadow:0 0 14px rgba(121,217,220,.45); transition:width .4s; }
@@ -259,7 +261,7 @@
 <aside class="memory-rail" aria-label="Memory journey chapters">
   <a href="#threshold" class="active" data-rail="threshold"><span>Threshold</span></a>
   <a href="#continuities" data-rail="continuities"><span>Continuities</span></a>
-  <a href="#gate" data-rail="gate"><span>The gate</span></a>
+  <a href="#trial" data-rail="trial"><span>On trial</span></a>
   <a href="#recall" data-rail="recall"><span>Recall</span></a>
   <a href="#sleep" data-rail="sleep"><span>Sleep</span></a>
   <a href="#forgetting" data-rail="forgetting"><span>Forgetting</span></a>
@@ -271,13 +273,13 @@
       <div class="chapter-copy reveal">
         <div class="chapter-no">Enter the memory</div>
         <h1 class="chapter-title">A mind is shaped<br>by what it <em>lets go.</em></h1>
-        <p class="chapter-lede">Genesis does not hoard a transcript and call it memory. It <strong>selects, revisits, changes, dreams—and forgets.</strong> Scroll toward the structure.</p>
+        <p class="chapter-lede">Genesis does not hoard a transcript and call it memory. It <strong>lives a day, sleeps on it, keeps what proves useful, and forgets the rest.</strong> Scroll toward the structure.</p>
         <div class="hero-index" aria-label="Jump to a chapter">
           <a href="#continuities">10 continuities</a>
-          <a href="#gate">selection</a>
-          <a href="#recall">reconstruction</a>
-          <a href="#sleep">consolidation</a>
-          <a href="#forgetting">decay</a>
+          <a href="#trial">knowledge on trial</a>
+          <a href="#recall">recall</a>
+          <a href="#sleep">sleep</a>
+          <a href="#forgetting">forgetting</a>
         </div>
         <p class="whisper">The model is behind the glass. The memory is out here.</p>
       </div>
@@ -290,7 +292,7 @@
       <div class="chapter-copy reveal">
         <div class="chapter-no">01 · Architecture</div>
         <h2 class="chapter-title">Not one memory.<br><em>Ten continuities.</em></h2>
-        <p class="chapter-lede">Each remembers a different kind of time. Nothing pours into a single endless database. Touch a continuity to expose its role.</p>
+        <p class="chapter-lede">Three kinds of long-term memory, and seven things around them that keep a life in one piece. Touch one to see what it does.</p>
         <div class="glass-panel" aria-label="Genesis memory continuities">
           <div class="panel-top"><span>Continuity atlas</span><span class="live-mark">select a trace</span></div>
           <div class="continuity-grid" id="continuityGrid"></div>
@@ -301,48 +303,39 @@
     <span class="chapter-transition" aria-hidden="true"></span>
   </section>
 
-  <section class="mem-chapter" id="gate" data-chapter="2">
+  <section class="mem-chapter" id="trial" data-chapter="2">
     <div class="chapter-inner">
       <div class="chapter-copy reveal">
         <div class="chapter-no">02 · Selection</div>
-        <h2 class="chapter-title">Most moments<br>never get <em>through.</em></h2>
-        <p class="chapter-lede">Every completed turn faces a sensory gate. Below <strong>0.35</strong>, it remains a transcript and a fifteen-minute scratch note. Then working memory lets it disappear.</p>
+        <h2 class="chapter-title">New knowledge<br>is <em>on trial.</em></h2>
+        <p class="chapter-lede">Small talk leaves nothing behind. Real work and real talk become <strong>one experience each</strong>. What he concludes from them has to prove itself first. What you tell him counts at once.</p>
         <div class="glass-panel">
-          <div class="panel-top"><span>Sensory gate · live model</span><span class="live-mark" id="gateState">rejected</span></div>
+          <div class="panel-top"><span>“Reports should be short”</span><span class="live-mark" id="gateState">on trial</span></div>
           <div class="sim-panel">
             <div class="sim-presets">
-              <button type="button" data-preset="thanks">“Thanks.”</button>
-              <button type="button" data-preset="preference">“Remember: no calls”</button>
-              <button type="button" data-preset="failure">Novel failure</button>
+              <button type="button" data-preset="once">Noticed once</button>
+              <button type="button" data-preset="used">Used twice</button>
+              <button type="button" data-preset="said">You said it</button>
             </div>
             <div class="gate-grid">
               <div class="signal-list">
-                <label><input type="checkbox" id="g-error">Failure <b>+0.25</b></label>
-                <label><input type="checkbox" id="g-decision">Decision <b>+0.20</b></label>
-                <label><input type="checkbox" id="g-pref">Preference <b>+0.30</b></label>
-                <label><input type="checkbox" id="g-remember">“Remember” <b>+0.25</b></label>
-                <label><input type="checkbox" id="g-tools">Tool work <b>+0.10</b></label>
-                <label><input type="checkbox" id="g-chat" checked>Chat mode <b>+0.10</b></label>
-                <select class="signal-wide" id="g-novel" aria-label="Novelty">
-                  <option value="0.25">Novel · +0.25</option>
-                  <option value="0" selected>Ordinary novelty · ±0</option>
-                  <option value="-0.30">Already familiar · −0.30</option>
-                </select>
-                <label class="signal-wide">Emotion <input type="range" id="g-emo" min="0" max="100" value="0" aria-label="Emotion intensity"><b id="g-emo-value">0.00</b></label>
+                <label class="signal-wide"><input type="checkbox" id="t-said">You said it yourself</label>
+                <label class="signal-wide">Used on <b id="t-used-value">0</b> days <input type="range" id="t-used" min="0" max="3" value="0" aria-label="Number of different days it was used"></label>
+                <label class="signal-wide">Came up on <b id="t-met-value">1</b> days <input type="range" id="t-met" min="0" max="4" value="1" aria-label="Number of different days it came up in his experiences"></label>
               </div>
               <div class="score-well">
-                <div class="score-number" id="gateScore">0.10</div>
-                <div class="score-label">salience / 1.00</div>
+                <div class="score-number" id="gateScore">33%</div>
+                <div class="score-label">of the way to knowledge</div>
                 <div class="score-track"><div class="score-fill" id="gateFill"></div></div>
-                <div class="score-verdict" id="gateVerdict"><strong>Not encoded.</strong><br>Transcript + scratch only.</div>
+                <div class="score-verdict" id="gateVerdict"></div>
               </div>
             </div>
           </div>
           <details class="deep-notes">
-            <summary>Reveal the exact mechanics</summary>
+            <summary>Reveal the exact rule</summary>
             <div class="note-grid">
-              <div><b>Importance</b><p>If accepted: 2 + 6 × salience, clamped to 2–8.</p></div>
-              <div><b>Preference reflex</b><p>Accepted preference or “remember” language also writes a semantic safety-net fact.</p></div>
+              <div><b>Three ways to stay</b><p>Used on two different days, or met in his experiences on three different days, or said by you. One is enough.</p></div>
+              <div><b>What the trial means</b><p>Until then it fades as fast as an event, and it stays out of the part of his memory that is always with him.</p></div>
             </div>
           </details>
         </div>
@@ -356,23 +349,23 @@
       <div class="chapter-copy reveal">
         <div class="chapter-no">03 · Retrieval</div>
         <h2 class="chapter-title">Recall is not a file.<br>It is an <em>event.</em></h2>
-        <p class="chapter-lede">Genesis searches by meaning and words, lets emotion break ties, and strengthens what deliberate recall returns. The act of remembering changes what survives.</p>
+        <p class="chapter-lede">Your message brings back at most five memories, as short plain facts with their date. The ones he uses grow stronger. Remembering decides what survives.</p>
         <div class="glass-panel">
-          <div class="panel-top"><span>Reconstruction field</span><span class="live-mark">ready</span></div>
+          <div class="panel-top"><span>Recall</span><span class="live-mark">ready</span></div>
           <div class="recall-action">
             <button class="btn primary" type="button" id="recallPulse">Send recall pulse</button>
             <p class="recall-result" id="recallResult">Waiting outside the field.</p>
           </div>
           <div class="insight-row" style="padding:0 20px 20px">
-            <div class="insight"><b>Find</b><span>Vector search over 2×k candidates, then keyword sweep over up to 500 records.</span></div>
-            <div class="insight"><b>Rank</b><span>similarity + 0.3 × |emotion|. Recency does not decide relevance.</span></div>
-            <div class="insight"><b>Change</b><span>Deliberate recall reinforces and can make the trace editable for ten minutes.</span></div>
+            <div class="insight"><b>Find</b><span>By meaning and by words. Only what your message names, or comes very close to.</span></div>
+            <div class="insight"><b>Say</b><span>Simple first, details after. Each one starts with when it was: “yesterday, 17:53”.</span></div>
+            <div class="insight"><b>Grow</b><span>Using a memory teaches in full. Just seeing it teaches about a third as much.</span></div>
           </div>
           <details class="deep-notes">
-            <summary>What reconstructive means here</summary>
+            <summary>A story, not a recording</summary>
             <div class="note-grid">
-              <div><b>Reinforcement</b><p>Importance moves 10% of the remaining distance toward 8.5. Ambient per-step and Mission reads do not reinforce.</p></div>
-              <div><b>Reconsolidation</b><p>A top recall can become labile for ~10 minutes. Similar facts may overwrite at lower thresholds; episode mood retints 15% toward the present.</p></div>
+              <div><b>Retold</b><p>At the next quiet moment he retells each experience in his own words. The step-by-step log is kept apart and is never recalled.</p></div>
+              <div><b>Set aside, not overwritten</b><p>When something new changes an old memory, the old one is set aside and stays readable. Likeness alone never replaces a memory.</p></div>
             </div>
           </details>
         </div>
@@ -386,22 +379,22 @@
       <div class="chapter-copy reveal">
         <div class="chapter-no">04 · Consolidation</div>
         <h2 class="chapter-title">At rest, experience<br>becomes <em>knowledge.</em></h2>
-        <p class="chapter-lede">Related episodes draw together. The strongest witness stays. Repetition becomes a rule. The rest can fold away. Choose how deeply Genesis sleeps.</p>
+        <p class="chapter-lede">Asleep, he reads his latest experiences beside what he already knows, and writes down what they taught him. Code checks every line before it is saved. Choose how deeply he rests.</p>
         <div class="glass-panel">
-          <div class="panel-top"><span>Micro-dream · interactive</span><span class="live-mark" id="sleepLive">20 episodes</span></div>
+          <div class="panel-top"><span>The night shift</span><span class="live-mark" id="sleepLive">awake</span></div>
           <div class="sleep-controls">
-            <button class="sleep-button" type="button" data-sleep="0.20"><small>Chat idle · 20%</small><strong>Light maintenance</strong></button>
-            <button class="sleep-button" type="button" data-sleep="0.34"><small>Rest · 34%</small><strong>Partial replay</strong></button>
-            <button class="sleep-button" type="button" data-sleep="0.66"><small>Sleep · 66%</small><strong>Deep consolidation</strong></button>
+            <button class="sleep-button" type="button" data-sleep="0.20"><small>You went quiet</small><strong>Light upkeep</strong></button>
+            <button class="sleep-button" type="button" data-sleep="0.34"><small>Rest</small><strong>Replay</strong></button>
+            <button class="sleep-button" type="button" data-sleep="0.66"><small>Sleep</small><strong>Learning</strong></button>
           </div>
-          <div class="sleep-status" id="sleepStatus">The day is still uncompressed. The field holds twenty separate traces.</div>
+          <div class="sleep-status" id="sleepStatus">The day is still a heap of separate moments.</div>
           <details class="deep-notes">
-            <summary>Reveal consolidation rules</summary>
+            <summary>Reveal the rules of sleep</summary>
             <div class="note-grid">
-              <div><b>Replay rank</b><p>importance + 2× reinforcement + 2× |emotion|. Top eight sampled traces strengthen.</p></div>
-              <div><b>Clustering</b><p>Cosine ≥ 0.55 or two shared tokens. Two or more related episodes may distill into a semantic rule.</p></div>
-              <div><b>Folding</b><p>The strongest witness survives; weaker siblings fold unless flashbulb-protected.</p></div>
-              <div><b>Serendipity</b><p>Occasionally two distant episodes cross-link into a low-importance dream seed.</p></div>
+              <div><b>What he reads</b><p>Up to eight retold experiences in a cycle, each beside the three things he already knows that are closest to it.</p></div>
+              <div><b>What he may write</b><p>At most two facts and one way of doing something from each experience. New ones start on trial.</p></div>
+              <div><b>What code checks</b><p>Names, words and numbers must come from the experiences. “You said it” counts only when your own messages hold the words. What fails is dropped.</p></div>
+              <div><b>A look at himself</b><p>Once per active day he reflects, forecasts his next day, and later reads whether he was right.</p></div>
             </div>
           </details>
         </div>
@@ -413,25 +406,26 @@
   <section class="mem-chapter align-right" id="forgetting" data-chapter="5">
     <div class="chapter-inner">
       <div class="chapter-copy reveal">
-        <div class="chapter-no">05 · Designed decay</div>
+        <div class="chapter-no">05 · Forgetting</div>
         <h2 class="chapter-title">To remember,<br>it must <em>forget.</em></h2>
-        <p class="chapter-lede">Weak traces fade. Recalled traces resist. Emotion protects without granting immortality. Adjust one memory and watch its hold on the field.</p>
+        <p class="chapter-lede">What is never used fades. What is used holds on longer each time. Feeling helps a little. Set up one memory and see how long it stays: this is his real formula.</p>
         <div class="glass-panel">
-          <div class="panel-top"><span>Retention pressure</span><span class="live-mark" id="decayState">fragile</span></div>
+          <div class="panel-top"><span>How long will it last?</span><span class="live-mark" id="decayState">fragile</span></div>
           <div class="decay-controls">
-            <div class="decay-control"><label for="d-imp">Importance</label><input id="d-imp" type="range" min="20" max="90" value="40"><output id="d-imp-o">4.0</output></div>
-            <div class="decay-control"><label for="d-rein">Reinforcement</label><input id="d-rein" type="range" min="0" max="12" value="0"><output id="d-rein-o">0</output></div>
-            <div class="decay-control"><label for="d-emo">Emotion</label><input id="d-emo" type="range" min="0" max="100" value="20"><output id="d-emo-o">0.20</output></div>
+            <div class="decay-control"><label for="d-kind">Kind</label><select id="d-kind" class="decay-kind"><option value="episodic">Something that happened</option><option value="procedural">A way of doing something</option><option value="semantic">Something he knows</option></select></div>
+            <div class="decay-control"><label for="d-imp">Importance</label><input id="d-imp" type="range" min="20" max="100" value="50"><output id="d-imp-o">5.0</output></div>
+            <div class="decay-control"><label for="d-rein">Days used</label><input id="d-rein" type="range" min="0" max="4" value="0"><output id="d-rein-o">0</output></div>
+            <div class="decay-control"><label for="d-emo">Feeling</label><input id="d-emo" type="range" min="0" max="100" value="10"><output id="d-emo-o">0.10</output></div>
             <div class="survival-line" aria-hidden="true"><span id="survivalFill"></span></div>
-            <p class="decay-verdict" id="decayVerdict"><strong>Fragile trace.</strong> After roughly three effective active days, this memory can fade.</p>
+            <p class="decay-verdict" id="decayVerdict" aria-live="polite"></p>
           </div>
           <details class="deep-notes">
-            <summary>Reveal the clocks and limits</summary>
+            <summary>Reveal the clock and the archive</summary>
             <div class="note-grid">
-              <div><b>Episodic</b><p>weight = 0.33 ^ effective days. Powered-off time costs nothing; strong, emotional traces can age ~3.5× slower.</p></div>
-              <div><b>Semantic / procedural</b><p>Wall-clock horizons: ~60d × (1+r) for weak knowledge; ~180d × (1+r/2) for weak procedures.</p></div>
-              <div><b>Flashbulb</b><p>Reinforcement ≥ 5 gives graded protection during decay and consolidation—not permanence.</p></div>
-              <div><b>Capacity</b><p>The defaults are 4,000 episodic / 1,500 semantic / 400 procedural records, with lowest-retention pruning first. Capacity and decay horizons are adjustable in Settings. Indexed retrieval has been exercised at 500,000 episodic and 500,000 semantic entries without noticeable search slowdown; there is no fixed architectural ceiling beyond configured storage and hardware.</p></div>
+              <div><b>One rule for all</b><p>Every kind fades by the same rule; events go first, knowledge last. A fading pass runs every six hours.</p></div>
+              <div><b>Only his own time counts</b><p>The clock runs while Genesis runs. A computer that is switched off does not age him.</p></div>
+              <div><b>“I half remember…”</b><p>What leaves the mind goes to an archive first. When you ask about it he can half remember, and a clear match brings it back.</p></div>
+              <div><b>Room for a lifetime</b><p>Space for 380,000 events, 500,000 facts and 20,000 ways of doing things by default. Tell him to remember or to forget, and he does.</p></div>
             </div>
           </details>
         </div>
@@ -447,23 +441,25 @@
   <span class="social-links"><a href="https://www.youtube.com/@genesis_ai_agent" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://x.com/_genesisAI" target="_blank" rel="noopener">X ↗</a></span>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/3d/three.min.js"></script>
+<script src="assets/cinema.js"></script>
+<script src="assets/cortex.js"></script>
 <script src="assets/common.js"></script>
 <script>
 (function () {
   "use strict";
 
   var CONTINUITIES = [
-    {n:"01",name:"Transcript",kind:"what was said",body:"Bounded, verbatim conversation. It can contain a turn the sensory gate rejected; deleting a chat does not delete what was learned from it.",map:"Engineered analogue · left temporal language network",spec:["chats.db · SQLite WAL","up to 600 visible rows","~40 clean-history candidates"]},
-    {n:"02",name:"Working",kind:"what is present",body:"A tiny binding surface for the current goal, at most two long-term recalls, and fresh scratch notes. Overflow compresses into one lossy summary.",map:"Frontal–parietal working-memory network",spec:["4 chunks · floor 2","scratch TTL · 15 min","overflow · ~400 characters"]},
-    {n:"03",name:"Episodic",kind:"what happened",body:"Selected experiences stored as short gists, emotion-stamped at birth, and open to reconstruction while labile.",map:"Bilateral medial temporal / hippocampal fields",spec:["importance · 2–8","weak trace · ~3 active days","default cap · 4,000","tested · 500k+"]},
-    {n:"04",name:"Semantic",kind:"what is known",body:"Facts, concepts, and rules. Near-duplicates update in place; differently worded contradictions can coexist until relevance resolves them.",map:"Anterior and lateral temporal semantic network",spec:["rule · concept · fact","overlap ≥ 0.80 updates","default cap · 1,500","tested · 500k+"]},
-    {n:"05",name:"Procedural",kind:"how to act",body:"Strategies, skills, and learned failure patterns. The second recurrence becomes a lesson; the third can be avoided.",map:"Deep skills circuit · basal-ganglia / cerebellar proxy",spec:["failure learning","mission distillation","default cap · 400"]},
-    {n:"06",name:"Prospective",kind:"what must happen",body:"Intentions that fire later—by time or by a future mention. They are marked fired before answer completion, then retired.",map:"Rostral prefrontal cortex · intention monitoring",spec:["time or event trigger","prospective.db","old fired reminders pruned"]},
-    {n:"07",name:"Self-model",kind:"who I may be",body:"Falsifiable beliefs with confidence and evidence, plus reflections and a bounded journal. Diary entries also become recallable episodes.",map:"Analogy · medial prefrontal / posterior midline self network",spec:["beliefs + predictions","journal cap · 200","diary cadence · ~20 active h"]},
-    {n:"08",name:"Work trace",kind:"what is underway",body:"A long task keeps one living episodic record, updated at each checkpoint. Completion distills a summary and key facts.",map:"Analogy · frontal–parietal task-maintenance bridge",spec:["TASK → DONE → NEXT","one maturing record","re-embedded each checkpoint"]},
-    {n:"09",name:"Mission ledger",kind:"what must be exact",body:"The deliberate exception: append-only, transactional operational state. Missions read reconstructive memory without reinforcing it.",map:"Engineered external ledger · no biological equivalent",spec:["missions.db","non-reinforcing reads","verified handoff state"]},
-    {n:"10",name:"Impression",kind:"what lingers",body:"Up to five fading fragments written on sleep or clean shutdown, injected once on waking, then cleared. Continuity—not session restore.",map:"Analogy · insula / amygdala-weighted salience network",spec:["up to 5 fragments","~180 → 40 chars","one-shot on waking"]}
+    {n:"01",name:"Conversation",kind:"what was said",body:"Your chats, word for word, on your own computer. Each chat is one conversation that keeps going, so yesterday’s words are still in front of him today. Deleting a chat does not delete what he learned from it.",map:"Drawn on the language areas of the left temple",spec:["word for word", "one kept conversation per chat", "stays on your computer"]},
+    {n:"02",name:"Working",kind:"the job in hand",body:"Scratch notes for the job in progress. Nothing here is long-term. When the job ends, its experience is written down and the notes can go.",map:"Drawn on the working-memory network behind the forehead",spec:["one job at a time", "nothing long-term"]},
+    {n:"03",name:"Episodic",kind:"what happened",body:"A piece of work, a real talk or a stretch of free time becomes one experience in plain sentences: what was asked, what he said, how it ended, what stayed open. Greetings leave none.",map:"Drawn on the hippocampus, on both sides",spec:["1 of 3 long-term kinds", "retold in his own words", "fades first"]},
+    {n:"04",name:"Semantic",kind:"what is known",body:"Facts, concepts and lessons. New ones are on trial until they prove useful. A changed fact is set aside and stays readable.",map:"Drawn on the front and side of the temporal lobes",spec:["2 of 3 long-term kinds", "on trial first", "fades last"]},
+    {n:"05",name:"Procedural",kind:"how it is done",body:"Ways of doing things: what worked, what failed, and how to do it better next time. When a tool fails the way it failed before, he is reminded.",map:"Drawn on the deep circuits for skills",spec:["3 of 3 long-term kinds", "skills and methods"]},
+    {n:"06",name:"Prospective",kind:"what is still to do",body:"Intentions for later: at a time, when something happens, or standing. A request you left unfinished waits here until you want it back.",map:"Drawn on the front of the forehead, where intentions are held",spec:["by time", "by event", "standing"]},
+    {n:"07",name:"Self-model",kind:"who he is",body:"Beliefs about himself, kept apart from the rest. Once per active day he reflects, writes a forecast of his next day, and later reads whether it came true.",map:"Drawn on the midline areas that are busy when we think about ourselves",spec:["beliefs with evidence", "forecasts, scored", "life chapters"]},
+    {n:"08",name:"Work log",kind:"the exact steps",body:"The step-by-step log of every run, kept apart for a year. It is there to check, not to remember: he never recalls it by himself.",map:"A bridge drawn between the planning areas",spec:["kept for a year", "never recalled"]},
+    {n:"09",name:"Mission ledger",kind:"what must be exact",body:"The deliberate exception. A Mission’s state is written down exactly, step by step, so it survives a crash or a power cut.",map:"Engineered. Nothing in a brain works like this",spec:["exact, not remembered", "survives a crash"]},
+    {n:"10",name:"Always with him",kind:"what he never has to look up",body:"A short part made from his memories: who you are, what you asked of him, the last seven days, and the names he knows best. It is renewed while he sleeps.",map:"Drawn on the areas that decide what matters",spec:["about you first", "last seven days", "renewed in sleep"]}
   ];
 
   var continuityGrid = document.getElementById("continuityGrid");
@@ -497,54 +493,32 @@
   }, {rootMargin:"-42% 0px -42% 0px",threshold:0});
   chapterEls.forEach(function (section) { chapterObserver.observe(section); });
 
-  var gateInputs = {
-    error:document.getElementById("g-error"),decision:document.getElementById("g-decision"),pref:document.getElementById("g-pref"),
-    remember:document.getElementById("g-remember"),tools:document.getElementById("g-tools"),chat:document.getElementById("g-chat"),
-    novel:document.getElementById("g-novel"),emo:document.getElementById("g-emo")
-  };
+  // The real rule for something new: used on two days, or met on three, or said by you.
+  var saidInput=document.getElementById("t-said"),usedInput=document.getElementById("t-used"),metInput=document.getElementById("t-met");
   function renderGate() {
-    var score = 0;
-    if (gateInputs.error.checked) score += .25;
-    if (gateInputs.decision.checked) score += .20;
-    if (gateInputs.pref.checked) score += .30;
-    if (gateInputs.remember.checked) score += .25;
-    if (gateInputs.tools.checked) score += .10;
-    if (gateInputs.chat.checked) score += .10;
-    score += parseFloat(gateInputs.novel.value);
-    var emotion = parseInt(gateInputs.emo.value,10) / 100;
-    if (emotion > .05) score += .15 + .30 * emotion;
-    score = Math.max(0,Math.min(1,score));
-    var pass = score >= .35;
-    document.getElementById("gateScore").textContent = score.toFixed(2);
-    document.getElementById("g-emo-value").textContent = emotion.toFixed(2);
-    document.getElementById("gateFill").style.width = (score * 100) + "%";
-    document.getElementById("gateFill").style.background = pass ? "var(--mem-green)" : "var(--mem-cyan)";
-    document.getElementById("gateState").textContent = pass ? "encoded" : "rejected";
-    document.getElementById("gateVerdict").innerHTML = pass
-      ? "<strong>Encoded as episode.</strong><br>Importance " + Math.max(2,Math.min(8,2 + 6 * score)).toFixed(1) + " · gist + transcript."
-      : "<strong>Not encoded.</strong><br>Transcript + 15-minute scratch only.";
-    if (window.memoryJourney) window.memoryJourney.setGate(score,pass);
+    var said=saidInput.checked,used=Number(usedInput.value),met=Number(metInput.value);
+    var score=said?1:Math.min(1,Math.max(used/2,met/3)),pass=score>=1;
+    document.getElementById("t-used-value").textContent=used;document.getElementById("t-met-value").textContent=met;
+    document.getElementById("gateScore").textContent=Math.round(score*100)+"%";
+    document.getElementById("gateFill").style.width=(score*100)+"%";
+    document.getElementById("gateFill").style.background=pass?"var(--mem-green)":"var(--mem-cyan)";
+    document.getElementById("gateState").textContent=pass?"kept":"on trial";
+    document.getElementById("gateVerdict").innerHTML=pass
+      ?"<strong>Kept.</strong><br>"+(said?"You said it. That is enough.":used>=2?"Useful on two different days.":"It came up on three different days.")
+      :"<strong>On trial.</strong><br>If nobody needs it, it fades.";
+    if(window.memoryJourney)window.memoryJourney.setGate(score,pass);
   }
-  Object.keys(gateInputs).forEach(function (key) { gateInputs[key].addEventListener("input",renderGate); });
-  var presets = {
-    thanks:{error:0,decision:0,pref:0,remember:0,tools:0,chat:1,novel:"0",emo:0},
-    preference:{error:0,decision:0,pref:1,remember:1,tools:0,chat:1,novel:"0",emo:15},
-    failure:{error:1,decision:0,pref:0,remember:0,tools:1,chat:0,novel:"0.25",emo:30}
-  };
-  document.querySelectorAll("[data-preset]").forEach(function (button) {
-    button.addEventListener("click",function () {
-      var p = presets[button.dataset.preset];
-      ["error","decision","pref","remember","tools","chat"].forEach(function (key) { gateInputs[key].checked = !!p[key]; });
-      gateInputs.novel.value = p.novel; gateInputs.emo.value = p.emo; renderGate();
-    });
-  });
+  [saidInput,usedInput,metInput].forEach(function(input){input.addEventListener("input",renderGate);});
+  var presets={once:[false,0,1],used:[false,2,1],said:[true,0,1]};
+  document.querySelectorAll("[data-preset]").forEach(function(button){button.addEventListener("click",function(){
+    var p=presets[button.dataset.preset];saidInput.checked=p[0];usedInput.value=p[1];metInput.value=p[2];renderGate();
+  });});
   renderGate();
 
   var recallCount = 0;
   document.getElementById("recallPulse").addEventListener("click",function () {
-    recallCount++;
-    var strength = 5.8 + Math.min(1.9,recallCount * .27);
-    document.getElementById("recallResult").innerHTML = "<strong>Trace found.</strong> similarity .82 · deliberate recall +1 · importance now " + strength.toFixed(1) + ". The memory is labile for ~10 minutes.";
+    var lines=["<strong>Found, just before it faded.</strong> A recall teaches most when a memory is nearly gone.","<strong>Found again.</strong> It comes more easily now, and it will fade more slowly.","<strong>Already strong.</strong> Another recall right away adds very little. Just like you with a phone number."];
+    document.getElementById("recallResult").innerHTML=lines[Math.min(recallCount,lines.length-1)];recallCount++;
     if (window.memoryJourney) window.memoryJourney.recall();
   });
 
@@ -552,38 +526,44 @@
     button.addEventListener("click",function () {
       var depth = parseFloat(button.dataset.sleep);
       document.querySelectorAll("[data-sleep]").forEach(function (b) { b.classList.toggle("active",b === button); });
-      var sampled = Math.max(1,Math.round(20 * depth));
-      var rules = depth >= .6 ? 3 : depth >= .3 ? 2 : 1;
-      document.getElementById("sleepLive").textContent = sampled + " sampled";
-      document.getElementById("sleepStatus").innerHTML = "↻ replayed " + sampled + "/20 traces · top " + Math.min(8,sampled) + " strengthened · <span style='color:var(--mem-cyan)'>" + rules + " cluster" + (rules > 1 ? "s" : "") + " forming</span> · strongest witnesses remain.";
+      var rest={"0.20":["light upkeep","No model is called. The house is tidied, nothing new is written."],"0.34":["replaying","What is worth settling is gone through again. Finished work is folded into its gist."],"0.66":["learning","Up to eight experiences are read beside what he knows. <span style='color:var(--mem-cyan)'>Facts form, checked line by line, and start their trial.</span>"]}[button.dataset.sleep];
+      document.getElementById("sleepLive").textContent=rest[0];document.getElementById("sleepStatus").innerHTML=rest[1];
       if (window.memoryJourney) window.memoryJourney.consolidate(depth);
     });
   });
 
-  var decayInputs = [document.getElementById("d-imp"),document.getElementById("d-rein"),document.getElementById("d-emo")];
-  function renderDecay() {
-    var imp = parseInt(decayInputs[0].value,10)/10;
-    var rein = parseInt(decayInputs[1].value,10);
-    var emo = parseInt(decayInputs[2].value,10)/100;
-    var protection = Math.min(3.5,1 + rein*.35 + emo*.9);
-    var survival = Math.min(1,(imp/9)*.42 + Math.min(rein/8,1)*.42 + emo*.16);
-    var flash = rein >= 5;
-    document.getElementById("d-imp-o").textContent = imp.toFixed(1);
-    document.getElementById("d-rein-o").textContent = rein;
-    document.getElementById("d-emo-o").textContent = emo.toFixed(2);
-    document.getElementById("survivalFill").style.width = Math.round(survival*100) + "%";
-    var state = flash ? "flashbulb" : survival > .62 ? "durable" : survival > .38 ? "exposed" : "fragile";
-    document.getElementById("decayState").textContent = state;
-    document.getElementById("decayVerdict").innerHTML = flash
-      ? "<strong>Flashbulb-protected.</strong> This trace ages about " + protection.toFixed(1) + "× slower—but protection is graded, never immortal."
-      : survival > .62 ? "<strong>Durable for now.</strong> Importance and retrieval keep this trace inside retention territory."
-      : "<strong>" + (survival > .38 ? "Exposed trace." : "Fragile trace.") + "</strong> Weak episodes can fade after roughly three effective active days.";
-    if (window.memoryJourney) window.memoryJourney.setDecay(1-survival);
+  /* Genesis's real forgetting rule (backend/genesis/memory/activation.py), in hours of running time.
+     B = ln(sum of age^-d), d slows down with how well the memory was learnt; it fades below its line. */
+  var FADE_LINE={episodic:-2.028,semantic:-3.49,procedural:-2.779};
+  function lastsDays(kind,importance,uses,feeling){
+    var base=.5*(1-.5*feeling)*(1-.3*Math.max(-1,Math.min(1,(importance-5)/5)));
+    var storage=1+(Math.max(2,importance)-2)/6+feeling,times=[0];
+    function B(now){var d=base/(1+Math.log(Math.max(1,storage))),sum=0;times.forEach(function(at){sum+=Math.pow(Math.max(.05,now-at),-d);});return Math.log(sum);}
+    for(var day=1;day<=uses;day++){var b=B(day*24);storage+=(1+Math.max(0,Math.min(1,-b/4)))*Math.exp(-Math.max(b,0));times.push(day*24);}
+    var hour=Math.max(72,uses*24+1);
+    while(hour<24*365*200&&B(hour)+.5*feeling>=FADE_LINE[kind])hour*=1.02;
+    return hour/24;
   }
-  decayInputs.forEach(function (input) { input.addEventListener("input",renderDecay); });
+  function inWords(days){
+    if(days>=365*100)return"more than a hundred years";
+    if(days>=730)return"about "+Math.round(days/365)+" years";
+    if(days>=60)return"about "+Math.round(days/30.4)+" months";
+    return"about "+Math.max(3,Math.round(days))+" days";
+  }
+  var decayKind=document.getElementById("d-kind"),decayInputs=[document.getElementById("d-imp"),document.getElementById("d-rein"),document.getElementById("d-emo")];
+  function renderDecay() {
+    var imp=Number(decayInputs[0].value)/10,uses=Number(decayInputs[1].value),feeling=Number(decayInputs[2].value)/100;
+    var days=lastsDays(decayKind.value,imp,uses,feeling),survival=Math.max(.04,Math.min(1,Math.log(days/3)/Math.log(36500/3)));
+    document.getElementById("d-imp-o").textContent=imp.toFixed(1);document.getElementById("d-rein-o").textContent=uses;document.getElementById("d-emo-o").textContent=feeling.toFixed(2);
+    document.getElementById("survivalFill").style.width=Math.round(survival*100)+"%";
+    document.getElementById("decayState").textContent=days<30?"fragile":days<365?"holding":"deep";
+    document.getElementById("decayVerdict").innerHTML="<strong>It stays "+inWords(days)+"</strong> of running time if nobody needs it again. "+(uses?"Every day it is used makes the next loss slower.":"Use it once and watch what happens.");
+    if(window.memoryJourney)window.memoryJourney.setDecay(1-survival);
+  }
+  decayInputs.concat(decayKind).forEach(function(input){input.addEventListener("input",renderDecay);});
   renderDecay();
 
-  if (!window.THREE) {
+  if(!window.THREE||!window.GenesisCinema) {
     document.getElementById("scene").style.display = "none";
     document.getElementById("webglFallback").style.display = "block";
     return;
@@ -597,12 +577,12 @@
   } catch (error) {
     canvas.style.display = "none"; document.getElementById("webglFallback").style.display = "block"; return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1.8));
   renderer.setSize(window.innerWidth,window.innerHeight);
   renderer.setClearColor(0x020304,1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
 
+  var film=GenesisCinema.take(renderer,{bloom:.8,grain:.03});
   var scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x020304,.052);
   var camera = new THREE.PerspectiveCamera(47,window.innerWidth/window.innerHeight,.05,80);
@@ -628,20 +608,21 @@
   var world = new THREE.Group(); scene.add(world);
   var brain = new THREE.Group(); world.add(brain);
   var brainPositions = [], brainPhase = [], brainDrift = [], brainColors = [], nodeRegions = [], nodeVectors = [];
-  var nodeCount = window.innerWidth < 700 ? 440 : 860;
+  var nodeCount = window.innerWidth < 700 ? 6500 : 17000, linked = window.innerWidth < 700 ? 420 : 820;
   var gold = new THREE.Color(0xd8a94e), cyan = new THREE.Color(0x79d9dc), ivory = new THREE.Color(0xf3efe6);
   var REGION_MAP = [
-    {name:"Transcript",color:0x69cbd2,centers:[[-.78,-.08,.36],[-.62,-.34,.28]]},
+    {name:"Conversation",color:0x69cbd2,centers:[[-.78,-.08,.36],[-.62,-.34,.28]]},
     {name:"Working",color:0xf0c873,centers:[[-.64,.58,.38],[.64,.58,.38],[-.86,.16,.18],[.86,.16,.18]]},
     {name:"Episodic",color:0xe78358,centers:[[-.3,-.3,.02],[.3,-.3,.02]]},
     {name:"Semantic",color:0x79d9b5,centers:[[-.78,-.38,.25],[.78,-.38,.25]]},
     {name:"Procedural",color:0xc7964d,centers:[[-.36,-.72,-.16],[.36,-.72,-.16]]},
     {name:"Prospective",color:0xf3efe6,centers:[[-.44,.86,.35],[.44,.86,.35]]},
     {name:"Self-model",color:0xa6e5e1,centers:[[-.16,.46,.48],[.16,.46,.48],[-.12,.02,-.38],[.12,.02,-.38]]},
-    {name:"Work trace",color:0xe2b552,centers:[[.72,.48,.34],[.86,.08,.2]]},
+    {name:"Work log",color:0xe2b552,centers:[[.72,.48,.34],[.86,.08,.2]]},
     {name:"Mission ledger",color:0xe7d8b2,centers:[],engineered:true},
-    {name:"Impression",color:0xd78e82,centers:[[-.25,-.12,.18],[.25,-.12,.18],[-.7,.04,.1],[.7,.04,.1]]}
+    {name:"Always with him",color:0xd78e82,centers:[[-.25,-.12,.18],[.25,-.12,.18],[-.7,.04,.1],[.7,.04,.1]]}
   ];
+  REGION_MAP.forEach(function(region){region.centers.forEach(function(center){center[2]*=1.36;});});
   function nearestRegion(x,y,z) {
     var best=0,bestDistance=999;
     REGION_MAP.forEach(function(region,index){
@@ -662,19 +643,15 @@
   }
   function fissureGap(y) { return .05+.052*Math.max(0,Math.min(1,(y+.12)/1.12)); }
   for (var i=0;i<nodeCount;i++) {
-    var side = i%2===0 ? -1 : 1;
-    var y=-.91+seeded(i*11)*1.98;
-    var outer=brainWidth(y),gap=fissureGap(y);
-    var across=Math.sqrt(seeded(i*7));
-    var x=side*(gap+(outer-gap)*across);
-    var depthLimit=.75*Math.sqrt(Math.max(.015,1-across*across))*(.82+.18*(1-Math.abs(y-.04)));
-    var z=(seeded(i*17)-.5)*2*depthLimit;
-    x += side*Math.sin(y*9+z*5)*.025; y += Math.sin(x*8+z*3)*.026; z += Math.cos(y*7+x*4)*.032;
+    var up=seeded(i*11)*2-1,around=seeded(i*7)*6.2832,flat=Math.sqrt(1-up*up),spot=GenesisCortex(Math.cos(around)*flat,up,Math.sin(around)*flat);
+    if(spot[3]<.4&&seeded(i*23)<.6){up=seeded(i*37)*2-1;around=seeded(i*41)*6.2832;flat=Math.sqrt(1-up*up);spot=GenesisCortex(Math.cos(around)*flat,up,Math.sin(around)*flat);}
+    if(i%6===5)spot=GenesisCortex.behind(seeded(i*13),seeded(i*17),seeded(i*19));
+    var x=spot[0]*1.42,y=spot[1]*1.36-.18,z=spot[2]*1.26,crest=.35+3.1*spot[3]*spot[3];
     brainPositions.push(x,y,z); nodeVectors.push(new THREE.Vector3(x,y,z));
     brainPhase.push(seeded(i*29)*6.283);
     var d=new THREE.Vector3(x,y,z).normalize().multiplyScalar(.3+seeded(i*31)*1.7);
     brainDrift.push(d.x,d.y,d.z);
-    var c=i%19===0?ivory:(i%5===0?cyan:gold); brainColors.push(c.r,c.g,c.b);
+    var c=i%19===0?ivory:(i%5===0?cyan:gold); brainColors.push(c.r*crest,c.g*crest,c.b*crest);
     nodeRegions.push(nearestRegion(x,y,z));
   }
   var brainGeometry = new THREE.BufferGeometry();
@@ -685,14 +662,14 @@
   brainGeometry.setAttribute("aRegion",new THREE.Float32BufferAttribute(nodeRegions,1));
   var brainMaterial = new THREE.ShaderMaterial({
     transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-    uniforms:{uSize:{value:.095},uOpacity:{value:.92},uTime:{value:0},uScatter:{value:0},uPulse:{value:0},uRegion:{value:-10},uRegionColor:{value:new THREE.Color(0xffffff)},uRegionPulse:{value:-1},uRegionVisibility:{value:0},uForgetting:{value:0},uRetention:{value:0},uRetentionPulse:{value:-1}},
+    uniforms:{uSize:{value:.052},uOpacity:{value:.92},uTime:{value:0},uScatter:{value:0},uPulse:{value:0},uRegion:{value:-10},uRegionColor:{value:new THREE.Color(0xffffff)},uRegionPulse:{value:-1},uRegionVisibility:{value:0},uForgetting:{value:0},uRetention:{value:0},uRetentionPulse:{value:-1}},
     vertexShader:[
       "attribute vec3 color;","attribute vec3 aDrift;","attribute float aPhase;","attribute float aRegion;",
       "uniform float uTime;","uniform float uSize;","uniform float uScatter;","uniform float uPulse;","uniform float uRegion;","uniform vec3 uRegionColor;","uniform float uRegionPulse;","uniform float uRegionVisibility;","uniform float uForgetting;","uniform float uRetention;","uniform float uRetentionPulse;",
       "varying vec3 vColor;","varying float vGlow;",
       "void main(){","vec3 p=position+aDrift*uScatter;","float breath=sin(uTime*.55+aPhase)*.5+.5;","p+=normalize(aDrift+.001)*sin(uTime*.35+aPhase)*.018;",
       "float fieldWave=exp(-abs(length(position)-mod(uPulse,2.4)));","float selected=(1.0-step(.25,abs(aRegion-uRegion)))*uRegionVisibility;","float impulse=selected*exp(-abs(length(position.xy)-uRegionPulse*1.35)*9.0)*step(0.0,uRegionPulse);","float retentionImpulse=exp(-abs(length(position.xy)-uRetentionPulse*1.5)*10.0)*step(0.0,uRetentionPulse)*uForgetting;","float retentionGain=mix(1.0,mix(.48,1.42,uRetention),uForgetting);",
-      "vec4 mv=modelViewMatrix*vec4(p,1.0);","gl_PointSize=(uSize+selected*.022+impulse*.11+retentionImpulse*.12)*(.72+breath*.5+fieldWave*1.35)*mix(1.0,.82+uRetention*.35,uForgetting)*(120.0/-mv.z);","gl_Position=projectionMatrix*mv;",
+      "vec4 mv=modelViewMatrix*vec4(p,1.0);","gl_PointSize=(uSize+selected*.012+impulse*.05+retentionImpulse*.05)*(.72+breath*.5+fieldWave*1.35)*mix(1.0,.82+uRetention*.35,uForgetting)*(120.0/-mv.z);","gl_Position=projectionMatrix*mv;",
       "vColor=mix(color,uRegionColor,min(1.0,selected*.68+impulse*.32));","vColor=mix(vColor,vec3(1.0,.78,.32),retentionImpulse*.78)*retentionGain;","vGlow=(.44+breath*.4+fieldWave*.42+selected*.28+impulse*.82+retentionImpulse*1.1)*mix(1.0,.68+uRetention*.58,uForgetting);","}"
     ].join("\n"),
     fragmentShader:["uniform float uOpacity;","varying vec3 vColor;","varying float vGlow;","void main(){","float d=distance(gl_PointCoord,vec2(.5));","float a=smoothstep(.5,.06,d)*uOpacity*vGlow;","gl_FragColor=vec4(vColor,a);","}"].join("\n")
@@ -700,10 +677,10 @@
   var brainPoints = new THREE.Points(brainGeometry,brainMaterial); brain.add(brainPoints);
 
   var edgePositions=[];
-  for (var e=0;e<nodeCount;e++) {
+  for (var e=0;e<linked;e++) {
     var a=nodeVectors[e], best=-1,bestDist=999;
     for (var jump=1;jump<11;jump++) {
-      var candidate=(e+jump*17)%nodeCount,dist=a.distanceToSquared(nodeVectors[candidate]);
+      var candidate=(e+jump*17)%linked,dist=a.distanceToSquared(nodeVectors[candidate]);
       if (dist<bestDist && dist<.22) { bestDist=dist; best=candidate; }
     }
     if (best>=0) edgePositions.push(a.x,a.y,a.z,nodeVectors[best].x,nodeVectors[best].y,nodeVectors[best].z);
@@ -716,32 +693,6 @@
   var cortexLines=new THREE.Group(); brain.add(cortexLines);
   var outlineLines=new THREE.Group(); brain.add(outlineLines);
   function lineMaterial(color,opacity) { var material=new THREE.LineBasicMaterial({color:color,transparent:true,opacity:opacity,blending:THREE.AdditiveBlending,depthWrite:false});material.userData.baseOpacity=opacity;return material; }
-  [-1,1].forEach(function(side){
-    [.68,.2,-.3].forEach(function(zLayer,layer){
-      var outline2d=[[.08,.67],[.1,.94],[.34,1.08],[.65,1.02],[.9,.82],[1.06,.51],[1.1,.14],[1.02,-.25],[.87,-.53],[.65,-.76],[.4,-.91],[.19,-.82],[.09,-.53]];
-      var outlinePoints=outline2d.map(function(p){return new THREE.Vector3(side*p[0]*(1-layer*.055),p[1]*(1-layer*.025),zLayer);});
-      var outlineCurve=new THREE.CatmullRomCurve3(outlinePoints,true,"centripetal");
-      outlineLines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(outlineCurve.getPoints(150)),lineMaterial(layer===0?0xd8a94e:0x79d9dc,layer===0?.3:.095)));
-    });
-  });
-  var fissurePoints=[];for(var fp=0;fp<90;fp++){var fu=fp/89,fy=1.035-fu*1.58;fissurePoints.push(new THREE.Vector3(Math.sin(fu*18)*(.008+.018*fu),fy,.71-Math.sin(fu*Math.PI)*.09));}
-  outlineLines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(fissurePoints),lineMaterial(0x79d9dc,.31)));
-  [-1,1].forEach(function(side){
-    for(var band=0;band<11;band++){
-      var yy=-.72+band*.158,outer=brainWidth(yy),inner=fissureGap(yy)+.045,curvePoints=[];
-      for(var cp=0;cp<52;cp++){
-        var u=cp/51,xAbs=inner+u*(outer-inner-.045);
-        var fold=Math.sin(u*(13+band%3*2)+band*1.9)*.045+Math.sin(u*29+band*.7)*.014;
-        var normalized=(xAbs-inner)/Math.max(.1,outer-inner);
-        var zz=.66*Math.sqrt(Math.max(.035,1-normalized*normalized))*(.78+.22*Math.cos(yy*1.2));
-        curvePoints.push(new THREE.Vector3(side*xAbs,yy+fold,zz+Math.sin(u*19+band)*.018));
-      }
-      var cortexGeo=new THREE.BufferGeometry().setFromPoints(curvePoints);
-      var cortexLine=new THREE.Line(cortexGeo,lineMaterial(band%4===0?0x79d9dc:0xd8a94e,.15));
-      cortexLines.add(cortexLine);
-    }
-  });
-
   var regionHalos=[];
   REGION_MAP.forEach(function(region,regionIndex){
     if(region.engineered)return;
@@ -778,7 +729,7 @@
   var recallGroup=new THREE.Group(); world.add(recallGroup);
   var recallRings=[];
   for (var rr=0;rr<3;rr++) {
-    var recallRing=new THREE.Mesh(new THREE.TorusGeometry(1,.008,8,120),new THREE.MeshBasicMaterial({color:rr===1?0x79d9dc:0xd8a94e,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+    var recallRing=new THREE.Mesh(new THREE.TorusGeometry(1,.0028,8,160),new THREE.MeshBasicMaterial({color:rr===1?0x79d9dc:0xd8a94e,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
     recallRing.rotation.set(rr*.8,rr*.6,.4+rr*.3); recallGroup.add(recallRing); recallRings.push(recallRing);
   }
 
@@ -864,14 +815,14 @@
     brainMaterial.uniforms.uForgetting.value=forgettingVisibility;
     brainMaterial.uniforms.uRetention.value=retention;
     brainMaterial.uniforms.uRetentionPulse.value=retentionBurst;
-    brainMaterial.uniforms.uOpacity.value=.92*brainVisibility*mix(1,.56+retention*.58,forgettingVisibility);
-    brainMaterial.uniforms.uScatter.value=forgettingVisibility*decayAmount*.78;
-    edgeMaterial.opacity=.13*brainVisibility*mix(1,.34+retention*.92,forgettingVisibility);edgeMaterial.color.lerpColors(edgeBaseColor,edgeRetentionColor,forgettingVisibility*retention);
+    brainMaterial.uniforms.uOpacity.value=.8*brainVisibility*mix(1,.56+retention*.58,forgettingVisibility);
+    brainMaterial.uniforms.uScatter.value=forgettingVisibility*decayAmount*decayAmount*.17;
+    edgeMaterial.opacity=.05*brainVisibility*mix(1,.34+retention*.92,forgettingVisibility);edgeMaterial.color.lerpColors(edgeBaseColor,edgeRetentionColor,forgettingVisibility*retention);
     cortexLines.children.forEach(function(line){line.material.opacity=line.material.userData.baseOpacity*brainVisibility*mix(1,.42+retention*.72,forgettingVisibility);});
     outlineLines.children.forEach(function(line){line.material.opacity=line.material.userData.baseOpacity*brainVisibility*mix(1,.52+retention*.58,forgettingVisibility);});
     regionHalos.forEach(function(halo){var active=halo.userData.region===regionFocus,targetOpacity=active?.085*brainVisibility*regionVisibility:0;halo.material.opacity+=(targetOpacity-halo.material.opacity)*.09;var pulseScale=active&&regionPulse>=0?1+Math.sin(Math.min(1,regionPulse)*Math.PI)*.2:1;halo.scale.copy(halo.userData.baseScale).multiplyScalar(pulseScale);halo.rotation.y+=active&&!reduceMotion?.002:0;});
     var engineeredActive=regionFocus===8;engineeredMaterials.forEach(function(material){var target=engineeredActive?material.userData.maxOpacity*brainVisibility*regionVisibility:0;material.opacity+=(target-material.opacity)*.09;});engineeredOverlay.rotation.z=engineeredActive&&!reduceMotion?Math.sin(time*.7)*.006:0;
-    brain.rotation.y=Math.sin(time*.16)*.095+pointerSmooth.x*.045; brain.rotation.x=Math.sin(time*.22)*.025-pointerSmooth.y*.035;
+    brain.rotation.y=-1.2+Math.sin(time*.16)*.16+pointerSmooth.x*.09; brain.rotation.x=Math.sin(time*.22)*.025-pointerSmooth.y*.035;
 
     gateGroup.position.set(1.0,0,0); var gateVisibility=mix(A.g,B.g,t); gateGroup.visible=gateVisibility>.01;
     gateGroup.scale.setScalar(.9+gateScoreValue*.25); gateGroup.rotation.x=pointerSmooth.y*.05;
@@ -903,10 +854,10 @@
     clusterGroup.children.forEach(function(obj){if(obj.userData.rule){var knowledgeOpacity=clusterVisibility*Math.max(0,(clusterAmount-.25)*1.8);obj.material.opacity=knowledgeOpacity;obj.userData.edgeMaterial.opacity=knowledgeOpacity*.82;obj.userData.haloMaterial.opacity=knowledgeOpacity*.28*(.75+Math.sin(time*1.8+obj.position.x)*.25);obj.rotation.x+=reduceMotion?0:.004;obj.rotation.y+=reduceMotion?0:.006;}});
     dust.rotation.y=time*.002; dust.position.z=(nowScroll*.0007)%3;
     keyLight.position.x=3+Math.sin(time*.27); coldLight.position.y=-1+Math.cos(time*.31)*.4;
-    renderer.render(scene,camera);
+    film(scene,camera,{time:time});
   }
   animate();
-  window.addEventListener("resize",function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.setSize(window.innerWidth,window.innerHeight);},{passive:true});
+  window.addEventListener("resize",function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);},{passive:true});
 })();
 </script>
 <script src="assets/primary-nav.js"></script>

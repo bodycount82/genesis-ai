@@ -9,15 +9,15 @@
 (function () {
   "use strict";
   var bucket = "https://pub-d9b3fb0b9c9f4e1a9eb645d1b333650a.r2.dev";
-  var train = "2.5.10";
-  var android = "2.5.9";
+  var train = "2.5.12";
+  var android = "2.5.11";
   var bridge = "2.5.9";
 
   window.GENESIS_RELEASES = {
     train: train,
     notes: {
       version: train,
-      text: "Backups are steadier: no second archive within minutes of the last one, and a second copy of Genesis on the same data folder is refused. You can remove a downloaded model from the computer, the local engines page has three tabs, and engines you run yourself (LM Studio, vLLM, NIM and others) are found and added as models. Google sign-in now goes to your own browser through the Browser Bridge. ArtCraft updates are found again. The phone app and Browser Bridge stay at 2.5.9."
+      text: "Google sign-in works again: you sign in once, in a real Chrome or Edge window, and Genesis stays signed in there. Help is written anew, in plain words, with pictures of today's window. New installations start with today's models only. More than a hundred fixes: long answers are no longer cut off, nothing you type is lost, Exit closes in order, and backups can be restored from Settings. The phone app has its own update, 2.5.11. The Browser Bridge stays at 2.5.9."
     },
     windows: {
       label: "Genesis AI for Windows",

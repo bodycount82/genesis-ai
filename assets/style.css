@@ -389,3 +389,13 @@ h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .sim-controls .btn { padding: 9px 18px; font-size: 13.5px; }
 
 canvas { display: block; width: 100%; }
+
+/* where Autonomy takes over, it takes the page with it */
+body.dread { --gold: #ff4a2c; --gold-hi: #ff8a62; --gold-lo: #8a1a0c; --ink: #f1e4de; --ink-dim: #b39a92; --hairline: rgba(255, 74, 44, .2); --hairline-bright: rgba(255, 74, 44, .42); }
+body.dread .brand .orb { background: radial-gradient(circle at 35% 35%, #ffd8cc, #ff3a1c 55%, #6a0d04); box-shadow: 0 0 20px rgba(255, 50, 20, .95); }
+
+/* phones: the picture stands behind the words */
+@media (max-width: 700px) {
+  main .chapter-copy .chapter-lede, main .chapter-copy .chapter-title { text-shadow: 0 0 14px #020202, 0 0 26px #020202, 0 1px 3px #000; }
+  main .chapter-copy .chapter-lede { color: #d6cfc2; }
+}

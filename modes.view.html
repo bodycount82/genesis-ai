@@ -242,8 +242,8 @@
           <div class="panel-top"><span>Conversation state</span><span class="live-mark" id="chatState">listening</span></div>
           <div class="mode-readout">
             <div class="mode-fact"><small>Driven by</small><span><strong>Your messages.</strong> No background loop competing for attention.</span></div>
-            <div class="mode-fact"><small>Interior</small><span>Full emotional state and recallable continuity.</span></div>
-            <div class="mode-fact"><small>Rest</small><span>Blocked while chatting; one idle consolidation after ten minutes.</span></div>
+            <div class="mode-fact"><small>Interior</small><span>His own state, his whole memory, and one conversation that keeps going.</span></div>
+            <div class="mode-fact"><small>Rest</small><span>Never while you talk. When you go quiet, light upkeep only; no model runs.</span></div>
             <div class="mode-fact"><small>Contract</small><span>Be present. Remember the relationship.</span></div>
           </div>
           <div class="panel-action">
@@ -261,7 +261,7 @@
       <div class="chapter-copy reveal">
         <div class="chapter-no">02 · Autonomy</div>
         <h2 class="chapter-title">When you leave,<br>the interior <em>continues.</em></h2>
-        <p class="chapter-lede">Curiosity, boredom, energy, and rest become forces. Genesis wanders, reflects, consolidates, and may reach out when something matters.</p>
+        <p class="chapter-lede">Curiosity, boredom, energy and rest become forces. He wanders, reflects, sleeps on it, and may reach out when something matters. <strong>Nobody told him to.</strong></p>
         <div class="glass-panel">
           <div class="panel-top"><span>Interior weather</span><span class="live-mark" id="moodState">curious</span></div>
           <div class="mood-choices">
@@ -273,7 +273,7 @@
             <summary>How Autonomy differs from Chat</summary>
             <div class="note-grid">
               <div><b>Self-directed loop</b><p>The next action is chosen from internal state instead of waiting for a message.</p></div>
-              <div><b>True sleep</b><p>Rest and sleep are self-regulated, allowing full consolidation rather than a single idle pass.</p></div>
+              <div><b>True sleep</b><p>He decides when to rest and when to sleep. In sleep his experiences become knowledge.</p></div>
             </div>
           </details>
         </div>
@@ -287,12 +287,12 @@
       <div class="chapter-copy reveal">
         <div class="chapter-no">03 · Work</div>
         <h2 class="chapter-title">The day becomes<br>a <em>machine.</em></h2>
-        <p class="chapter-lede">Moods stop steering. Projects are ranked, scheduled, and executed professionally. Emotion remains information—but is flattened to neutral for decisions.</p>
+        <p class="chapter-lede">Moods stop steering. Scheduled tasks run on the minute, and the projects on your board get done one after another, professionally.</p>
         <div class="glass-panel">
           <div class="panel-top"><span>Scheduled workday</span><span class="live-mark" id="workState">09:00 · active</span></div>
           <div class="work-queue" id="workQueue">
             <div class="queue-row active"><time>09:00</time><b>Review overnight results</b><em>running</em></div>
-            <div class="queue-row"><time>10:30</time><b>Highest-ROI project</b><em>queued</em></div>
+            <div class="queue-row"><time>10:30</time><b>Next project on the board</b><em>queued</em></div>
             <div class="queue-row"><time>14:00</time><b>Scheduled maintenance</b><em>queued</em></div>
           </div>
           <div class="panel-action">
@@ -301,10 +301,10 @@
             <div class="fatigue-track" aria-hidden="true"><span id="fatigueFill"></span></div>
           </div>
           <details class="deep-notes">
-            <summary>The architectural limit</summary>
+            <summary>Two ways to work</summary>
             <div class="note-grid">
-              <div><b>One living context</b><p>Work remains a continuous professional day. Fatigue, rest, and sleep are architectural interruptions.</p></div>
-              <div><b>Correct boundary</b><p>Excellent for ongoing work; wrong for an objective that must grind continuously until independently verified.</p></div>
+              <div><b>Managed</b><p>When the list is empty he stops and waits. The normal choice.</p></div>
+              <div><b>Continuous</b><p>When the list is empty he suggests a new project of his own and goes on.</p></div>
             </div>
           </details>
         </div>
@@ -323,7 +323,7 @@
           <div class="panel-top"><span>Authority envelope</span><span class="live-mark">contract locked</span></div>
           <div class="contract-strip">
             <div class="contract-cell"><small>Objective</small><span>One unambiguous sentence.</span></div>
-            <div class="contract-cell"><small>Acceptance</small><span>1–8 binary-checkable criteria, written first.</span></div>
+            <div class="contract-cell"><small>Acceptance</small><span>Up to 40 yes-or-no criteria, written first.</span></div>
             <div class="contract-cell"><small>Authority</small><span>Budget, tools, boundaries. Spending defaults to $0.</span></div>
           </div>
           <div class="mode-readout" style="border-top:1px solid rgba(216,169,78,.09)">
@@ -335,8 +335,8 @@
           <details class="deep-notes">
             <summary>How Missions coexist with Genesis</summary>
             <div class="note-grid">
-              <div><b>Chat interruption</b><p>An in-flight Worker finishes one node, Genesis answers, then the Mission resumes.</p></div>
-              <div><b>Lossless recovery</b><p>After a crash, boot reconciles and continues from the ledger. Autonomy and Work schedule around the service.</p></div>
+              <div><b>One thing at a time</b><p>While a Mission works, the other modes are locked. Pause it whenever you need him, and resume it later.</p></div>
+              <div><b>Lossless recovery</b><p>After a crash or a power cut it continues from the ledger, not from anybody’s memory.</p></div>
             </div>
           </details>
         </div>
@@ -369,14 +369,16 @@
             <div class="law"><small>Law 03</small><h3>Authority is explicit</h3><p>Outside the envelope becomes a typed hand-off.</p></div>
           </div>
           <details class="deep-notes">
-            <summary>Six frames, one model</summary>
+            <summary>Eight roles</summary>
             <div class="note-grid">
-              <div><b>Intake</b><p>Drafts objective, acceptance, and authority. Never executes.</p></div>
-              <div><b>Planner</b><p>Builds the DAG and verification methods. Never executes or verifies.</p></div>
-              <div><b>Worker</b><p>Fresh context; does one node. May submit, never self-grade.</p></div>
-              <div><b>Verifier</b><p>Checks criteria and artifacts. Never sees reasoning or fixes the work.</p></div>
-              <div><b>Orchestrator</b><p>Schedules, replans, escalates, and restarts. Does no object-level work.</p></div>
-              <div><b>Auditor</b><p>Detects drift, anomalous burn, and stalls. Never edits the graph.</p></div>
+              <div><b>Interviewer</b><p>Asks until the goal, the criteria and the limits are clear. Never executes.</p></div>
+              <div><b>Planner</b><p>Builds the graph and says how each part will be checked. Never does the work.</p></div>
+              <div><b>Worker</b><p>Fresh context, one node. May submit, never grades itself.</p></div>
+              <div><b>Verifier</b><p>Checks criteria and artifacts. Never sees the reasoning, never fixes the work.</p></div>
+              <div><b>Post-mortem</b><p>Finds out why a node keeps failing, and which way out is right.</p></div>
+              <div><b>Council</b><p>Several proposals and a judge, for the genuinely hard ones.</p></div>
+              <div><b>Auditor</b><p>Looks for drift and stalls from the outside. Never edits the graph.</p></div>
+              <div><b>Distiller</b><p>Turns the finished Mission into a few lessons worth remembering.</p></div>
             </div>
           </details>
         </div>
@@ -404,9 +406,9 @@
             <summary>Exhaustion, infeasibility, and memory</summary>
             <div class="note-grid">
               <div><b>Attempts exhausted</b><p>Default max is three. Diagnosis chooses replan, user hand-off, a permitted larger model, or a strategy council.</p></div>
-              <div><b>Strategy council</b><p>Three independent approaches plus a judge. If all conclude impossible, they draft an evidence-backed infeasibility memo.</p></div>
+              <div><b>Strategy council</b><p>Independent approaches, then a judge. If the goal really cannot be reached, you get the evidence instead of a shrug.</p></div>
               <div><b>Stall detection</b><p>No node completes within the configured window—12 hours by default—or burn rate becomes anomalous, and the Auditor triggers intervention.</p></div>
-              <div><b>One memory touchpoint</b><p>Accepted completion distills up to 4 strategies, 6 facts, and 1 outcome episode. The ledger stays exact; memory receives only lessons.</p></div>
+              <div><b>One memory touchpoint</b><p>When a Mission is accepted, its lessons and its story go to memory. The ledger stays exact.</p></div>
             </div>
           </details>
         </div>
@@ -422,7 +424,9 @@
   <span class="social-links"><a href="https://www.youtube.com/@genesis_ai_agent" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://x.com/_genesisAI" target="_blank" rel="noopener">X ↗</a></span>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/3d/three.min.js"></script>
+<script src="assets/cinema.js"></script>
+<script src="assets/presence.js"></script>
 <script src="assets/common.js"></script>
 <script>
 (function () {
@@ -459,7 +463,7 @@
     rework:"<strong>Rework, not retry.</strong> Failure reasons travel with the node. The next Worker sees precisely what failed and changes the work.",
     replan:"<strong>Preserve the audit trail.</strong> A new subtree is added. The old plan becomes obsolete but is never silently deleted.",
     handoff:"<strong>Only the human can cross this boundary.</strong> Credential, payment, approval, judgment, physical, legal, external wait, or missing information becomes a tracked hand-off with exact steps.",
-    council:"<strong>Three approaches, then a judge.</strong> Independent contexts propose materially different strategies. Proven impossibility produces a memo—not a shrug."
+    council:"<strong>Several approaches, then a judge.</strong> Independent contexts propose truly different ways. If it cannot be done, you get the evidence, not a shrug."
   };
   var routeIndex=0;
   document.querySelectorAll("[data-route]").forEach(function(button,index){button.addEventListener("click",function(){routeIndex=index;document.querySelectorAll("[data-route]").forEach(function(b){b.classList.toggle("active",b===button);});document.getElementById("routeState").textContent=button.dataset.route;document.getElementById("routeDescription").innerHTML=routes[button.dataset.route];if(window.modeMachine)window.modeMachine.route(index);});});
@@ -488,17 +492,18 @@
     }
     if(mission.index===4&&mission.inject&&!mission.failedOnce){mission.phase="failed";mission.failedOnce=true;mission.inject=false;mission.changed=now;updateMissionUI("<span style='color:var(--mode-red)'>Verifier rejected the evidence.</span> The node is not done. Reasons are entering the rework path.");return;}
     mission.index++;
-    if(mission.index>=7){mission.index=7;mission.running=false;mission.phase="complete";updateMissionUI("<strong style='color:var(--mode-green)'>Mission complete.</strong> Every acceptance criterion passed independent verification.");return;}
+    if(mission.index>=7){mission.index=7;mission.running=false;mission.phase="complete";updateMissionUI("<strong style='color:var(--mode-green)'>Mission complete.</strong> Every criterion passed an independent check. <strong>Your sign-off is the last word.</strong>");return;}
     mission.changed=now;updateMissionUI("<strong>"+labels[mission.index]+".</strong> Fresh context · one node · evidence returned to the ledger.");
   }
   resetMission();
 
-  if(!window.THREE){document.getElementById("scene").style.display="none";document.getElementById("webglFallback").style.display="block";return;}
+  if(!window.THREE||!window.GenesisCinema){document.getElementById("scene").style.display="none";document.getElementById("webglFallback").style.display="block";return;}
   var reduceMotion=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   var renderer;
   try{renderer=new THREE.WebGLRenderer({canvas:document.getElementById("scene"),antialias:true,alpha:false,powerPreference:"high-performance"});}
   catch(error){document.getElementById("scene").style.display="none";document.getElementById("webglFallback").style.display="block";return;}
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.setSize(window.innerWidth,window.innerHeight);renderer.setClearColor(0x020304,1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+  renderer.setSize(window.innerWidth,window.innerHeight);renderer.setClearColor(0x020304,1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+  var film=GenesisCinema.take(renderer,{bloom:.85,grain:.03});
   var scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x020304,.045);
   var camera=new THREE.PerspectiveCamera(46,window.innerWidth/window.innerHeight,.05,80);
   scene.add(new THREE.AmbientLight(0x6b6658,.5));
@@ -511,9 +516,9 @@
   function seeded(seed){var x=Math.sin(seed*918.71)*43758.5453;return x-Math.floor(x);}
   var world=new THREE.Group();scene.add(world);
   var machine=new THREE.Group();world.add(machine);
-  var coreMat=new THREE.MeshPhysicalMaterial({color:0xe1b65c,emissive:0x8a5c17,emissiveIntensity:2.8,metalness:.72,roughness:.18,clearcoat:1,clearcoatRoughness:.15});
+  var coreMat=new THREE.MeshPhysicalMaterial({color:0xe1b65c,emissive:0x8a5c17,emissiveIntensity:.5,metalness:.72,roughness:.18,clearcoat:1,clearcoatRoughness:.15});
   var core=new THREE.Mesh(new THREE.IcosahedronGeometry(.31,4),coreMat);machine.add(core);
-  var coreInner=new THREE.Mesh(new THREE.IcosahedronGeometry(.19,2),new THREE.MeshBasicMaterial({color:0xf8e6bd,transparent:true,opacity:.68,blending:THREE.AdditiveBlending}));machine.add(coreInner);
+  var coreInner=new THREE.Mesh(new THREE.IcosahedronGeometry(.19,2),new THREE.MeshBasicMaterial({color:0xf8e6bd,transparent:true,opacity:.68,blending:THREE.AdditiveBlending,depthTest:false,wireframe:true}));machine.add(coreInner);
   var coreHalo=new THREE.Mesh(new THREE.SphereGeometry(.47,32,32),new THREE.MeshBasicMaterial({color:0xd8a94e,transparent:true,opacity:.055,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false}));machine.add(coreHalo);
 
   var gears=[],bloodMeshes=[];
@@ -552,6 +557,9 @@
   var moodColors=[0x72d8dc,0xd8a94e,0x79c995];
   for(var mo=0;mo<18;mo++){var orbColor=new THREE.Color(moodColors[mo%3]),orb=new THREE.Mesh(new THREE.SphereGeometry(.022+(mo%3)*.009,10,10),new THREE.MeshBasicMaterial({color:orbColor,transparent:true,opacity:0,blending:THREE.AdditiveBlending}));orb.userData.baseColor=orbColor.clone();moodGroup.add(orb);moodOrbs.push(orb);}
   var signal=new THREE.Mesh(new THREE.SphereGeometry(.065,16,16),new THREE.MeshBasicMaterial({color:0x72d8dc,transparent:true,opacity:0,blending:THREE.AdditiveBlending}));machine.add(signal);
+
+  // what the gears turn around when nobody is there
+  var watcher=window.GenesisPresence?GenesisPresence.create({}):null;if(watcher){watcher.group.scale.setScalar(.62);watcher.group.position.y=.05;var watcherHome=new THREE.Group();world.add(watcherHome);watcherHome.add(watcher.group);}
 
   var dagGroup=new THREE.Group();world.add(dagGroup);
   var dagCoordinates=[[-1.65,0],[-1.15,0],[-.62,.46],[-.62,-.46],[.02,0],[.58,-.16],[1.08,.3],[1.62,0]];
@@ -600,7 +608,7 @@
     pointerSmooth.x+=(pointer.x-pointerSmooth.x)*.035;pointerSmooth.y+=(pointer.y-pointerSmooth.y)*.035;
     var sy=window.scrollY;scrollVelocity+=(Math.abs(sy-lastScroll)-scrollVelocity)*.08;lastScroll=sy;
     camera.position.set(mix(A.cam[0],B.cam[0],t)+pointerSmooth.x*.08,mix(A.cam[1],B.cam[1],t)-pointerSmooth.y*.06,mix(A.cam[2],B.cam[2],t));camera.lookAt(mix(A.look[0],B.look[0],t)+pointerSmooth.x*.05,mix(A.look[1],B.look[1],t)-pointerSmooth.y*.04,mix(A.look[2],B.look[2],t));
-    var machineX=mix(A.pos[0],B.pos[0],t),machineScale=mix(A.scale,B.scale,t),compactView=window.innerWidth<700;if(compactView){machineX+=machineX>=0?.9:-.9;machineScale*=.72;}machine.position.set(machineX,mix(A.pos[1],B.pos[1],t),mix(A.pos[2],B.pos[2],t));machine.scale.setScalar(machineScale);
+    var machineX=mix(A.pos[0],B.pos[0],t),machineScale=mix(A.scale,B.scale,t),compactView=window.innerWidth<700;if(compactView){machineX=mix(A.look[0],B.look[0],t);machineScale*=.62;}machine.position.set(machineX,mix(A.pos[1],B.pos[1],t),mix(A.pos[2],B.pos[2],t));machine.scale.setScalar(machineScale);
     var machineVisibility=mix(A.m,B.m,t),speed=mix(A.speed,B.speed,t),threatEase=smooth(mix(A.threat,B.threat,t));moodSpeed+=(moodTarget-moodSpeed)*.025;
     bloodMaterial.opacity=.78*threatEase*machineVisibility;bloodMaterial.emissiveIntensity=.5+threatEase*.9;
     gears.forEach(function(gear,index){
@@ -611,8 +619,9 @@
       gear.marker.material.color.lerpColors(index===3?coreGreen:coreIvory,hotRed,threatEase);gear.marker.material.opacity=machineVisibility*(1-threatEase*.22);
     });
     bloodMeshes.forEach(function(drop,index){var fall=threatEase*(.015+.026*(.5+.5*Math.sin(time*.85+drop.userData.phase)));drop.position.set(Math.cos(drop.userData.angle)*drop.userData.radius,Math.sin(drop.userData.angle)*drop.userData.radius-fall,.025);drop.scale.set(.7,1.35+threatEase*(1.2+index%2*.55),.7);});
-    core.rotation.x=time*.16;core.rotation.y=time*.22;coreInner.rotation.x=-time*.3;coreInner.rotation.z=time*.25;var pulse=1+Math.sin(time*2.1)*.055;coreInner.scale.setScalar(pulse);coreHalo.scale.setScalar(1+Math.sin(time*1.7)*.08);coreHalo.material.opacity=.055*machineVisibility;
-    var coreFrom=A.mode>=4?coreGreen:A.mode===2?coreCyan:coreGold,coreTo=B.mode>=4?coreGreen:B.mode===2?coreCyan:coreGold,targetColor=new THREE.Color().lerpColors(coreFrom,coreTo,t).lerp(threatRed,threatEase);coreMat.color.lerp(targetColor,.08);coreMat.emissive.copy(coreMat.color).multiplyScalar(.68);coreMat.emissiveIntensity=2.4+(modeWeight(A,B,t,4)*1.8)+threatEase*1.5+Math.min(scrollVelocity*.01,1);coreInner.material.color.lerpColors(coreIvory,hotRed,threatEase);coreHalo.material.color.lerpColors(coreGold,hotRed,threatEase);threatCore.material.opacity=.72*threatEase*machineVisibility;threatCore.rotation.x=-time*.12;threatCore.rotation.y=time*.16;threatCore.scale.setScalar(.88+threatEase*.22+Math.sin(time*3.1)*.025*threatEase);
+    core.rotation.x=time*.16;core.rotation.y=time*.22;coreInner.rotation.x=-time*.3;coreInner.rotation.z=time*.25;var pulse=1+Math.sin(time*2.1)*.055;coreInner.scale.setScalar(pulse);coreHalo.scale.setScalar(1+Math.sin(time*1.7)*.08);coreHalo.material.opacity=.012*machineVisibility;
+    var coreFrom=A.mode>=4?coreGreen:A.mode===2?coreCyan:coreGold,coreTo=B.mode>=4?coreGreen:B.mode===2?coreCyan:coreGold,targetColor=new THREE.Color().lerpColors(coreFrom,coreTo,t).lerp(threatRed,threatEase);coreMat.color.lerp(targetColor,.08);coreMat.emissive.copy(coreMat.color).multiplyScalar(.68);coreMat.emissiveIntensity=.42+(modeWeight(A,B,t,4)*.3)+threatEase*1.5+Math.min(scrollVelocity*.01,1);coreInner.material.color.lerpColors(coreIvory,hotRed,threatEase);coreHalo.material.color.lerpColors(coreGold,hotRed,threatEase);threatCore.material.opacity=.72*threatEase*machineVisibility;threatCore.rotation.x=-time*.12;threatCore.rotation.y=time*.16;threatCore.scale.setScalar(.88+threatEase*.22+Math.sin(time*3.1)*.025*threatEase);
+    if(watcher){watcherHome.position.copy(machine.position);watcherHome.scale.copy(machine.scale);watcher.update({time:time,shown:smooth(Math.min(1,threatEase*1.5)),burn:Math.max(0,(threatEase-.35)/.65)*(moodIndex===2?.45:.92),dread:threatEase,gazeX:Math.max(-1,Math.min(1,pointer.x-(compactView?0:.45))),gazeY:Math.max(-1,Math.min(1,pointer.y)),turn:-.12});core.visible=coreInner.visible=coreHalo.visible=threatCore.visible=threatEase<.35||!watcher.isReady();document.body.classList.toggle("dread",threatEase>.5);}
     if(chatPulse>0){chatPulse+=.012;if(chatPulse>1.3)chatPulse=0;}var signalPhase=chatPulse;signal.material.opacity=signalPhase>0?Math.max(0,1-signalPhase/1.3):0;signal.position.set(-2.4+Math.min(1,signalPhase)*2.4,Math.sin(signalPhase*8)*.08,.12);signal.scale.setScalar(.8+signalPhase*.8);
     var moodVisibility=modeWeight(A,B,t,2);moodGroup.visible=moodVisibility>.01;moodOrbs.forEach(function(orb,index){var rad=.55+(index%5)*.23,a=time*(.18+.03*(index%4))*moodSpeed+index*.77;var plane=index%3;orb.position.set(Math.cos(a)*rad,Math.sin(a*(plane===1?.7:1))*rad*.62,Math.sin(a)*rad*(plane===2?.35:.7));orb.material.color.lerpColors(orb.userData.baseColor,hotRed,threatEase*.86);orb.material.opacity=moodVisibility*(.4+.45*Math.sin(time+index)*.5+.35);});
     var workVisibility=modeWeight(A,B,t,3);clockGroup.children.forEach(function(obj){obj.material.opacity=.68*workVisibility;});longHand.rotation.z=-time*.42;shortHand.rotation.z=-1.08-time*.055;
@@ -621,10 +630,10 @@
     if(mission.running&&mission.index>0){var pair=dagEdgesIndex[Math.min(dagEdgesIndex.length-1,mission.index-1)],p0=dagCoordinates[pair[0]],p1=dagCoordinates[pair[1]],pt=((now-mission.changed)/1050)%1;dagPacket.position.set(mix(p0[0],p1[0],pt),mix(p0[1],p1[1],pt),.02);dagPacket.material.opacity=dagVisibility;}else dagPacket.material.opacity=0;
     var routeVisibility=mix(A.r,B.r,t);routeGroup.visible=routeVisibility>.01;routeGroup.position.set(.85,0,0);routeGroup.rotation.y=-pointerSmooth.x*.08;routeGroup.children.forEach(function(obj){if(obj.material&&obj!==routeCenter&&obj!==routePacket){obj.material.opacity=obj.userData.route===undefined?routeVisibility:routeVisibility*(obj.userData.route===activeRoute?.7:.12);}});routeEnds.forEach(function(end,index){var active=index===activeRoute;end.scale.setScalar(active?1.45+Math.sin(time*3)*.12:1);});var endpoint=[[1.25,.72],[1.25,-.72],[-1.25,-.72],[-1.25,.72]][activeRoute],rp=(time*.24)%1;routePacket.position.set(mix(0,endpoint[0],rp),mix(0,endpoint[1],rp)+Math.sin(rp*Math.PI)*.34,.02);routePacket.material.opacity=routeVisibility*(1-rp*.35);routeCenter.rotation.x=time*.3;routeCenter.rotation.y=time*.4;
     dust.rotation.y=time*.0015;dust.position.z=(sy*.0006)%3;scene.fog.color.lerpColors(calmFog,threatFog,threatEase*.76);warmLight.intensity=mix(14,2.4,threatEase);coldLight.intensity=mix(8,.7,threatEase);threatLight.intensity=16*threatEase;warmLight.position.x=3+Math.sin(time*.23);coldLight.position.y=-2+Math.cos(time*.27)*.45;threatLight.position.x=2.6+Math.sin(time*.7)*.35;autonomyVeil.style.opacity=(threatEase*.82).toFixed(3);
-    renderer.render(scene,camera);
+    film(scene,camera,{time:time,dread:threatEase*.9,exposure:compactView?.5:1});
   }
   animate();
-  window.addEventListener("resize",function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.setSize(window.innerWidth,window.innerHeight);},{passive:true});
+  window.addEventListener("resize",function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);},{passive:true});
 })();
 </script>
 <script src="assets/primary-nav.js"></script>

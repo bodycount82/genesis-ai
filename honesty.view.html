@@ -106,7 +106,7 @@
     .align-right .chapter-copy { margin-left:0; }
   }
   @media (max-width:700px) {
-    #honestyScene { opacity:.42; }
+    #honestyScene { opacity:.85; }
     .nav { height:58px; padding:0 16px; }
     .nav-links a { padding:7px 8px; font-size:10px; }
     .nav-links a:first-child { display:none; }
@@ -171,8 +171,8 @@
       <h2 class="chapter-title">Every word maps<br>to a <em>mechanism.</em></h2>
       <div class="glass-panel claim-panel">
         <div class="panel-top"><span>Claim boundary</span><span class="live-mark">traceable</span></div>
-        <blockquote>Genesis implements a <em>selective, layered, reconstructive memory lifecycle.</em> That is the strongest thing it will say about itself.</blockquote>
-        <div class="mechanism-strip" aria-label="Named mechanisms"><span>active recall</span><span>reinforcement</span><span>durable summaries</span><span>consolidation</span><span>forgetting</span><span>intentions</span><span>provenance</span></div>
+        <blockquote>Genesis implements a <em>selective, layered memory that is retold, tested, used and forgotten.</em> That is the strongest thing it will say about itself.</blockquote>
+        <div class="mechanism-strip" aria-label="Named mechanisms"><span>retold experiences</span><span>knowledge on trial</span><span>strength through use</span><span>learning in sleep</span><span>forgetting</span><span>archive</span><span>intentions</span></div>
       </div>
     </div></div><span class="chapter-transition" aria-hidden="true"></span>
   </section>
@@ -183,14 +183,14 @@
       <h2 class="chapter-title">Precision begins<br>with <em>no.</em></h2>
       <p class="chapter-lede">These are not disclaimers to wave past. They are precise statements of what the mechanism is not.</p>
       <div class="limit-grid">
-        <article class="limit-card reveal"><small>Analogy ≠ evidence</small><h3>Not “closest to biological memory”</h3><p>Genesis shares useful design ideas with biological memory—salience gating, recall-strengthening, consolidation, and forgetting. Proximity needs evidence it does not yet have.</p></article>
+        <article class="limit-card reveal"><small>Analogy ≠ evidence</small><h3>Not “closest to biological memory”</h3><p>Genesis shares useful design ideas with biological memory—strength through use, learning in sleep, and forgetting. Proximity needs evidence it does not yet have.</p></article>
         <article class="limit-card reveal"><small>Comparison ≠ benchmark</small><h3>Not “categorically better”</h3><p>Until shared tests exist for Mem0, Zep, Letta, and Genesis, the honest statement is: a different architecture with different trade-offs.</p></article>
-        <article class="limit-card reveal"><small>Thresholded</small><h3>Contradictions are similarity-based</h3><p>The newer fact supersedes by text similarity—not by a temporal truth engine. Contradictions can survive until they are near enough to collide.</p></article>
+        <article class="limit-card reveal"><small>Side by side</small><h3>Contradictions can live on</h3><p>A new fact is saved beside a similar old one. In sleep he compares new experiences with the closest things he knows and sets the outdated one aside. What he does not compare can stay wrong.</p></article>
         <article class="limit-card reveal"><small>Degraded mode</small><h3>Hashing is not semantic memory</h3><p>Without the embedding model, retrieval becomes stable and keyword-like, but not meaning-aware. It is a fallback and is labeled as one.</p></article>
-        <article class="limit-card reveal"><small>Order-sensitive</small><h3>Clustering is greedy</h3><p>The order experiences arrive can change which rules are distilled. The pass is effective; it is not optimal.</p></article>
-        <article class="limit-card reveal"><small>Known bias</small><h3>Lexical logic is English-centric</h3><p>Keyword overlap and much of the salience language assume English structure. Other languages are scored less faithfully.</p></article>
-        <article class="limit-card reveal"><small>Graded protection</small><h3>Flashbulbs are not immortal</h3><p>A flashbulb fades more slowly. It does not live forever. Everything in this system is mortal by design.</p></article>
-        <article class="limit-card reveal"><small>Scope boundary</small><h3>Deleting is not erasing</h3><p>Removing a memory record does not scrub its chat transcript or rotating backups. Deletion is not a data-forensics guarantee.</p></article>
+        <article class="limit-card reveal"><small>Model-sized</small><h3>Sleep learns as well as its model</h3><p>What he learns in sleep is written by the model you chose. A small one learns less and misses more. Code checks names, words and numbers. It cannot check wisdom.</p></article>
+        <article class="limit-card reveal"><small>Known bias</small><h3>English works best</h3><p>Many word rules were written for English first. He speaks other languages, but remembers in them less exactly.</p></article>
+        <article class="limit-card reveal"><small>Mortal by design</small><h3>“Remember this” is not forever</h3><p>What you ask him to keep gets a strong start, not a guarantee. If nobody ever needs it, it fades to the archive too, only much later.</p></article>
+        <article class="limit-card reveal"><small>Scope boundary</small><h3>Forgetting is not shredding</h3><p>“Forget this” removes the memory and its archive copy. It does not scrub the chat it came from or older backups.</p></article>
       </div>
     </div></div><span class="chapter-transition" aria-hidden="true"></span>
   </section>
@@ -199,15 +199,15 @@
     <div class="chapter-inner"><div class="chapter-copy reveal">
       <div class="chapter-no">A common misunderstanding</div>
       <h2 class="chapter-title">Sleep does not lift<br>everything <em>up.</em></h2>
-      <p class="chapter-lede">Consolidation is selective, not wholesale. A single experience never becomes a rule.</p>
-      <div class="glass-panel"><div class="panel-top"><span>Consolidation, accurately</span><span class="live-mark">selective</span></div>
-        <div class="sleep-grid"><p class="sleep-copy">Recent episodes are replayed and ranked. Only genuinely similar experiences form a cluster. From a <strong>multi-episode cluster</strong>, one rule or concept may be distilled. Survivors reinforce; the rest are folded or left to fade.</p>
+      <p class="chapter-lede">Learning is selective, not wholesale. One experience can suggest something. It cannot make it true.</p>
+      <div class="glass-panel"><div class="panel-top"><span>Sleep, accurately</span><span class="live-mark">selective</span></div>
+        <div class="sleep-grid"><p class="sleep-copy">He reads his latest experiences beside what he already knows and writes down what they taught him. Every line is <strong>checked by code</strong> before it is saved, and then it has to earn its place. The rest is left to fade.</p>
         <pre class="truth-spec"><span class="c">// not “move everything up”</span>
-<span class="k">replay</span>  → strongest <span class="n">8</span>
-<span class="k">cluster</span> → cosine ≥ <span class="n">0.55</span>
-<span class="k">distill</span> → multi-episode only
-<span class="k">fold</span>    → reinforce or fade
-<span class="c">singletons never become rules</span></pre></div>
+<span class="k">read</span>   → up to <span class="n">8</span> experiences
+<span class="k">write</span>  → max <span class="n">2</span> facts, <span class="n">1</span> how-to each
+<span class="k">check</span>  → every name and number
+<span class="k">trial</span>  → used <span class="n">2</span> days or met <span class="n">3</span>
+<span class="c">once is a hint, never a rule</span></pre></div>
       </div>
     </div></div><span class="chapter-transition" aria-hidden="true"></span>
   </section>
@@ -216,12 +216,12 @@
     <div class="chapter-inner"><div class="chapter-copy reveal">
       <div class="chapter-no">Model independence</div>
       <h2 class="chapter-title">The memory is not<br>the <em>model.</em></h2>
-      <p class="chapter-lede">Storage, embedding, ranking, reinforcement, decay, consolidation, and source tags belong to Genesis. The model that answers is swappable.</p>
+      <p class="chapter-lede">Storage, search, strength, fading and the rules of sleep belong to Genesis. The model that answers is swappable.</p>
       <div class="glass-panel"><div class="panel-top"><span>Persistent substrate</span><span class="live-mark">model-independent</span></div>
         <div class="source-grid">
           <article class="source-card"><small>Continuity</small><h3>Survives model changes</h3><p>Stored memories persist across answer-model swaps. Only changing the embedder triggers re-embedding.</p></article>
           <article class="source-card"><small>Availability</small><h3>Works offline</h3><p>With the local embedder present, retrieval works offline—at reduced summary quality, honestly reported.</p></article>
-          <article class="source-card"><small>Auditability</small><h3>Source tags, not vibes</h3><p>Every memory line carries provenance. The model is instructed never to invent a memory.</p></article>
+          <article class="source-card"><small>Checkable</small><h3>Dates, not vibes</h3><p>Every memory comes with when it is from, and you can read all of them yourself. He is told never to invent one.</p></article>
         </div>
       </div>
     </div></div><span class="chapter-transition" aria-hidden="true"></span>
@@ -237,11 +237,11 @@
         <div class="evidence-list">
           <button class="evidence-row has active" type="button" data-evidence="0"><span class="status">✓ has</span><span class="claim-name">A named mechanism for every memory claim</span><span class="measure">trace</span></button>
           <button class="evidence-row lacks" type="button" data-evidence="1"><span class="status">× lacks</span><span class="claim-name">Shared retrieval and retention benchmarks</span><span class="measure">compare</span></button>
-          <button class="evidence-row lacks" type="button" data-evidence="2"><span class="status">× lacks</span><span class="claim-name">Consolidation ablation</span><span class="measure">isolate</span></button>
+          <button class="evidence-row lacks" type="button" data-evidence="2"><span class="status">× lacks</span><span class="claim-name">Proof that sleep helps</span><span class="measure">isolate</span></button>
           <button class="evidence-row lacks" type="button" data-evidence="3"><span class="status">× lacks</span><span class="claim-name">A measured forgetting curve</span><span class="measure">observe</span></button>
           <button class="evidence-row lacks" type="button" data-evidence="4"><span class="status">× lacks</span><span class="claim-name">A biological-fidelity measure</span><span class="measure">validate</span></button>
         </div>
-        <div class="evidence-readout" id="evidenceReadout"><strong>Traceability exists.</strong> Gate, recall, consolidation, decay, and continuity each map to an inspectable mechanism.</div>
+        <div class="evidence-readout" id="evidenceReadout"><strong>Traceability exists.</strong> Trial, recall, sleep, fading and the archive each map to a mechanism you can inspect.</div>
       </div>
     </div></div><span class="chapter-transition" aria-hidden="true"></span>
   </section>
@@ -257,9 +257,11 @@
   </section>
 </main>
 
-<footer><span>GENESIS AI · THE HONEST PAGE</span><span><a href="https://bodycount82.github.io/genesis-ai/" target="_blank" rel="noopener">current live site &amp; downloads ↗</a></span><span class="social-links"><a href="https://www.youtube.com/@genesis_ai_agent" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://x.com/_genesisAI" target="_blank" rel="noopener">X ↗</a></span></footer>
+<footer><span>GENESIS AI · THE HONEST PAGE</span><span><a href="index.html#download">downloads →</a></span><span class="social-links"><a href="https://www.youtube.com/@genesis_ai_agent" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://x.com/_genesisAI" target="_blank" rel="noopener">X ↗</a></span></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/3d/three.min.js"></script>
+<script src="assets/cinema.js"></script>
+<script src="assets/presence.js"></script>
 <script src="assets/common.js"></script>
 <script>
 (function(){
@@ -268,18 +270,19 @@
   var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;railLinks.forEach(function(link){link.classList.toggle("active",link.dataset.rail===entry.target.id);});});},{rootMargin:"-42% 0px -42% 0px",threshold:0});chapters.forEach(function(chapter){observer.observe(chapter);});
 
   var evidenceCopy=[
-    "<strong>Traceability exists.</strong> Gate, recall, consolidation, decay, and continuity each map to an inspectable mechanism.",
+    "<strong>Traceability exists.</strong> Trial, recall, sleep, fading and the archive each map to a mechanism you can inspect.",
     "<strong>Comparison is still owed.</strong> Run the same retrieval and retention tasks against Mem0, Zep, Letta, and Genesis—then publish the numbers.",
-    "<strong>Causality is still owed.</strong> Disable consolidation, hold everything else constant, and measure whether downstream answers become worse.",
-    "<strong>Decay is still owed.</strong> Track weak and reinforced traces through time and show that the observed curve matches the intended one.",
+    "<strong>Causality is still owed.</strong> Switch off learning in sleep, hold everything else constant, and measure whether downstream answers become worse.",
+    "<strong>Decay is still owed.</strong> Fifty years were simulated with the real formula. A curve measured on a real, lived memory is a different thing.",
     "<strong>Biological fidelity is still owed.</strong> Define a measurable target before using proximity to human memory as a claim."
   ];
   document.querySelectorAll("[data-evidence]").forEach(function(button){button.addEventListener("click",function(){var index=Number(button.dataset.evidence);document.querySelectorAll("[data-evidence]").forEach(function(row){row.classList.toggle("active",row===button);});document.getElementById("evidenceReadout").innerHTML=evidenceCopy[index];if(window.honestyWitness)window.honestyWitness.inspect(index);});});
 
-  if(!window.THREE){document.getElementById("honestyScene").style.display="none";document.getElementById("webglFallback").style.display="block";return;}
+  if(!window.THREE||!window.GenesisCinema){document.getElementById("honestyScene").style.display="none";document.getElementById("webglFallback").style.display="block";return;}
   var reduceMotion=window.matchMedia("(prefers-reduced-motion:reduce)").matches,renderer;
   try{renderer=new THREE.WebGLRenderer({canvas:document.getElementById("honestyScene"),antialias:true,alpha:false,powerPreference:"high-performance"});}catch(error){document.getElementById("honestyScene").style.display="none";document.getElementById("webglFallback").style.display="block";return;}
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.setSize(window.innerWidth,window.innerHeight);renderer.setClearColor(0x020304,1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  renderer.setSize(window.innerWidth,window.innerHeight);renderer.setClearColor(0x020304,1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  var film=GenesisCinema.take(renderer,{bloom:.7,grain:.03});
   var scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x020304,.052);var camera=new THREE.PerspectiveCamera(43,window.innerWidth/window.innerHeight,.05,70);
   scene.add(new THREE.AmbientLight(0x77746c,.58));var keyLight=new THREE.PointLight(0xffd98b,13,14,2);keyLight.position.set(3.2,3.5,4);scene.add(keyLight);var glassLight=new THREE.PointLight(0x9fe5dc,7,11,2);glassLight.position.set(-3,-1.5,3);scene.add(glassLight);var limitLight=new THREE.PointLight(0xd86858,0,9,2);limitLight.position.set(2,-2,3);scene.add(limitLight);
 
@@ -299,7 +302,11 @@
   var halo=new THREE.Mesh(new THREE.TorusGeometry(.48,.012,8,96),goldMat.clone());halo.position.set(0,1.72,-.03);halo.rotation.x=1.08;figure.add(halo);
   var crown=[];for(var ci=0;ci<9;ci++){var crystal=new THREE.Mesh(new THREE.ConeGeometry(.018,.18,5),goldMat.clone());var ca=ci/9*Math.PI*2;crystal.position.set(Math.cos(ca)*.47,1.72+Math.sin(ca)*.18,-.02);crystal.rotation.z=-ca;figure.add(crystal);crown.push(crystal);}
 
-  var featherMaterial=new THREE.MeshPhysicalMaterial({color:0xf0e9dc,emissive:0x524a3c,emissiveIntensity:.18,metalness:.03,roughness:.3,clearcoat:.85,transparent:true,opacity:.68,side:THREE.DoubleSide,depthWrite:false});
+  // the angel's body is the same face as on the other pages; the doll only stays where it cannot load
+  var bust=window.GenesisPresence?GenesisPresence.create({onReady:function(){figure.children.forEach(function(part){part.visible=part===halo||crown.indexOf(part)>=0;});wireGroup.visible=false;}}):null;
+  if(bust){bust.group.scale.setScalar(.66);bust.group.position.set(0,.62,.02);witness.add(bust.group);}
+
+  var featherMaterial=new THREE.MeshPhysicalMaterial({color:0xd9c39a,emissive:0x5a4420,emissiveIntensity:.22,metalness:.03,roughness:.3,clearcoat:.85,transparent:true,opacity:.68,side:THREE.DoubleSide,depthWrite:false});
   var featherShape=new THREE.Shape();featherShape.moveTo(0,0);featherShape.bezierCurveTo(.42,.18,.34,.72,0,1);featherShape.bezierCurveTo(-.34,.72,-.42,.18,0,0);var featherGeometry=new THREE.ExtrudeGeometry(featherShape,{depth:.035,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.018,bevelThickness:.012});featherGeometry.center();
   var leftWing=new THREE.Group(),rightWing=new THREE.Group();witness.add(leftWing,rightWing);var feathers=[],wingRibs=[];
   function buildWing(group,side){for(var row=0;row<4;row++)for(var fi=0;fi<8-row;fi++){var length=.48+row*.12+(fi%3)*.035,feather=new THREE.Mesh(featherGeometry,featherMaterial);var spread=fi/(7-row);feather.position.set(side*(.38+spread*(1.25-row*.13)),.62-spread*(.32+row*.12)-row*.12,-.08-row*.035);feather.scale.set(.52+row*.05,length,.72);feather.rotation.z=side*(-.78-spread*.34);feather.rotation.x=.08*row;group.add(feather);feathers.push(feather);}var pts=[];for(var pi=0;pi<24;pi++){var p=pi/23;pts.push(new THREE.Vector3(side*(.34+p*1.55),.68-p*.72,-.12));}var rib=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),38,.018,6,false),goldMat.clone());group.add(rib);wingRibs.push(rib);}
@@ -330,19 +337,20 @@
   var clock=new THREE.Clock();
   function animate(){requestAnimationFrame(animate);var time=reduceMotion?0:clock.getElapsedTime(),st=stage(),A=configs[st.i],B=configs[st.i+1],t=st.t;pointerSmooth.x+=(pointer.x-pointerSmooth.x)*.035;pointerSmooth.y+=(pointer.y-pointerSmooth.y)*.035;activeEvidence+=(targetEvidence-activeEvidence)*.08;
     camera.position.set(pointerSmooth.x*.07,-pointerSmooth.y*.055,mix(A.cam,B.cam,t));camera.lookAt(mix(A.look,B.look,t)+pointerSmooth.x*.035,-pointerSmooth.y*.025,0);
-    var wx=mix(A.pos[0],B.pos[0],t),ws=mix(A.scale,B.scale,t),compact=window.innerWidth<700;if(compact){wx+=wx>=0?1.05:-1.05;ws*=.68;}witness.position.set(wx,mix(A.pos[1],B.pos[1],t),mix(A.pos[2],B.pos[2],t));witness.scale.setScalar(ws);
+    var wx=mix(A.pos[0],B.pos[0],t),ws=mix(A.scale,B.scale,t),compact=window.innerWidth<700;if(compact){wx=mix(A.look,B.look,t);ws*=.66;}witness.position.set(wx,mix(A.pos[1],B.pos[1],t),mix(A.pos[2],B.pos[2],t));witness.scale.setScalar(ws);
     var wing=mix(A.wing,B.wing,t),expose=mix(A.expose,B.expose,t),traceAmount=mix(A.trace,B.trace,t),measure=mix(A.measure,B.measure,t),limit=mix(A.limit,B.limit,t),bright=mix(A.bright,B.bright,t),presence=mix(A.presence,B.presence,t);
-    leftWing.rotation.y=(1-wing)*1.28+Math.sin(time*.7)*.025*wing;rightWing.rotation.y=-(1-wing)*1.28-Math.sin(time*.7)*.025*wing;leftWing.rotation.z=Math.sin(time*.55)*.012*wing;rightWing.rotation.z=-leftWing.rotation.z;featherMaterial.opacity=(.28+wing*.48)*(1-expose*.18)*presence;wingRibs.forEach(function(rib){rib.material.opacity=.85*presence;});
+    leftWing.rotation.y=(1-wing)*1.28+Math.sin(time*.7)*.025*wing;rightWing.rotation.y=-(1-wing)*1.28-Math.sin(time*.7)*.025*wing;leftWing.rotation.z=Math.sin(time*.55)*.012*wing;rightWing.rotation.z=-leftWing.rotation.z;featherMaterial.opacity=(.10+wing*.30)*(1-expose*.18)*presence;wingRibs.forEach(function(rib){rib.material.opacity=.85*presence;});
     porcelainMeshes.forEach(function(mesh,index){mesh.material.opacity=(.96-expose*.28)*presence;mesh.material.emissiveIntensity=.15+bright*.12;mesh.rotation.y=Math.sin(time*.35+index)*.004;});faceShell.material.opacity=(.13+expose*.22)*presence;wireMaterial.opacity=(.06+expose*.46)*presence;eyeMat.opacity=.72*presence;
+    if(bust)bust.update({time:time,shown:presence,burn:limit*.16,dread:limit*.35,gazeX:pointerSmooth.x*.6,gazeY:pointerSmooth.y*.6,turn:wx>0?-.14:.14});
     heart.rotation.x=time*.28;heart.rotation.y=time*.42;heart.scale.setScalar(1+Math.sin(time*2.15)*.08);heart.material.emissiveIntensity=.8+bright*1.1+expose*.55;heart.material.opacity=.85*presence;heartHalo.scale.setScalar(1.1+Math.sin(time*1.7)*.1);heartHalo.material.opacity=(.055+bright*.055)*presence;
     halo.rotation.z=time*.06;halo.material.opacity=(.36+wing*.48)*presence;crown.forEach(function(crystal,index){crystal.material.opacity=(.22+wing*.68)*(1-expose*.45)*presence;crystal.scale.y=.72+wing*.28+Math.sin(time*1.2+index)*.035;});
     orbits.forEach(function(orbit,index){orbit.rotation.x+=reduceMotion?0:.00035*(index+1);orbit.rotation.y+=reduceMotion?0:(index%2?-.0007:.00055);orbit.material.opacity=(.08+traceAmount*.17)*(1-measure*.35)*presence;});
     traces.forEach(function(trace,index){var data=trace.userData,a=time*data.speed+data.phase,fold=1-traceAmount*.28;trace.position.set(Math.cos(a)*data.radius*fold,.3+Math.sin(a*(index%3===0?.65:1))*data.radius*.72,Math.sin(a)*data.radius*.45);trace.material.opacity=traceAmount*(.28+.46*(.5+.5*Math.sin(time+index)))*presence;});
     measureGroup.visible=measure>.01;measureGroup.children.forEach(function(obj){if(obj.material)obj.material.opacity=(obj.userData.index===undefined?.72:.88)*measure*presence;});beam.rotation.z=Math.sin(time*.65)*.025*measure+(activeEvidence-2)*.012;scalePans[0].position.y=-.12+beam.rotation.z*.63;scalePans[1].position.y=-.12-beam.rotation.z*.63;evidenceGlyphs.forEach(function(glyph,index){var focus=Math.max(0,1-Math.abs(index-activeEvidence));glyph.scale.setScalar(1+focus*.7+Math.sin(time*2.2+index)*.06*measure);glyph.material.emissiveIntensity=1+focus*2.2;});
     limitLight.intensity=5.5*limit;keyLight.intensity=8+bright*5-limit*3;glassLight.intensity=5+expose*4;scene.fog.color.setRGB(.008+limit*.025,.011,.014);dust.rotation.y=time*.0015;dust.position.z=(window.scrollY*.00055)%3;witness.rotation.y=pointerSmooth.x*.035;witness.rotation.x=-pointerSmooth.y*.018;
-    renderer.render(scene,camera);
+    film(scene,camera,{time:time,exposure:compact?.5:1});
   }
-  animate();window.addEventListener("resize",function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.setSize(window.innerWidth,window.innerHeight);},{passive:true});
+  animate();window.addEventListener("resize",function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);},{passive:true});
 })();
 </script>
 <script src="assets/primary-nav.js"></script>
