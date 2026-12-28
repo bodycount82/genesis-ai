@@ -9,15 +9,15 @@
 (function () {
   "use strict";
   var bucket = "https://pub-d9b3fb0b9c9f4e1a9eb645d1b333650a.r2.dev";
-  var train = "2.5.12";
-  var android = "2.5.11";
-  var bridge = "2.5.9";
+  var train = "2.6.0";
+  var android = "2.6.0";
+  var bridge = "2.6.0";
 
   window.GENESIS_RELEASES = {
     train: train,
     notes: {
       version: train,
-      text: "Google sign-in works again: you sign in once, in a real Chrome or Edge window, and Genesis stays signed in there. Help is written anew, in plain words, with pictures of today's window. New installations start with today's models only. More than a hundred fixes: long answers are no longer cut off, nothing you type is lost, Exit closes in order, and backups can be restored from Settings. The phone app has its own update, 2.5.11. The Browser Bridge stays at 2.5.9."
+      text: "Team jobs: with Ultramode on, Genesis can give one large piece of work to several agents that carry on in the background: a research with its claims checked, a review of your changed code, or code changes that are tested and reviewed before they land in your folder (that last one needs Windows' closed box). His own Chrome or Edge window, the one you sign in to Google in, now sits right on the browser panel: you see the page itself instead of slow pictures of it. A helper whose online model hits a limit goes on with your backup model. The phone app and the Browser Bridge are 2.6.0 too, with no new features of their own."
     },
     windows: {
       label: "Genesis AI for Windows",
