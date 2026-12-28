@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   var bucket = "https://pub-d9b3fb0b9c9f4e1a9eb645d1b333650a.r2.dev";
-  var train = "2.6.0";
+  var train = "2.6.1";
   var android = "2.6.0";
   var bridge = "2.6.0";
 
@@ -17,7 +17,7 @@
     train: train,
     notes: {
       version: train,
-      text: "Team jobs: with Ultramode on, Genesis can give one large piece of work to several agents that carry on in the background: a research with its claims checked, a review of your changed code, or code changes that are tested and reviewed before they land in your folder (that last one needs Windows' closed box). His own Chrome or Edge window, the one you sign in to Google in, now sits right on the browser panel: you see the page itself instead of slow pictures of it. A helper whose online model hits a limit goes on with your backup model. The phone app and the Browser Bridge are 2.6.0 too, with no new features of their own."
+      text: "Genesis notices when a local model's files were moved and finds them again, and your backup model and helpers wait for a local engine that is still starting. New in 2.6.0: with Ultramode on, team jobs give one large piece of work to several agents that carry on in the background (research with its claims checked, a review of your changed code, or code changes tested and reviewed before they land in your folder; that last one needs Windows' closed box). His own Chrome or Edge window now sits right on the browser panel. The phone app and the Browser Bridge stay at 2.6.0."
     },
     windows: {
       label: "Genesis AI for Windows",
